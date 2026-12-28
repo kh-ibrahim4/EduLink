@@ -15,7 +15,6 @@ urlpatterns = [
     path('lessons/<int:pk>/', views.lesson_detail, name='lesson_detail'),
     path('lessons/<int:pk>/complete/', views.toggle_lesson, name='toggle_lesson'),
 
-    # Tutor
     path('teach/courses/', views.tutor_courses, name='tutor_courses'),
     path('teach/courses/new/', views.course_create, name='course_create'),
     path('teach/courses/<int:pk>/edit/', views.course_edit, name='course_edit'),

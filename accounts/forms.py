@@ -7,8 +7,6 @@ from .models import Profile
 
 
 class BootstrapFormMixin:
-    """Add Bootstrap CSS classes to every field of a form."""
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
@@ -22,7 +20,6 @@ class BootstrapFormMixin:
 
 
 def check_tutor_fields(form, data):
-    """A tutor must have a specialization and a positive hourly rate."""
     if not data.get('specialization'):
         form.add_error('specialization', 'Tutors must enter a specialization.')
     rate = data.get('hourly_rate')
@@ -58,7 +55,6 @@ class RegisterForm(BootstrapFormMixin, UserCreationForm):
     def save(self, commit=True):
         user = super().save(commit=True)
         is_tutor = self.cleaned_data['role'] == Profile.Role.TUTOR
-        # A new tutor is always unapproved (BR-1).
         Profile.objects.create(
             user=user,
             role=self.cleaned_data['role'],

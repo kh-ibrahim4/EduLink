@@ -29,7 +29,6 @@ curl http://127.0.0.1:8000/api/courses/1/
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/token/ -d "username=student&password=EduLink@2026"
-# {"token": "<token>"}
 ```
 
 ## Bookings (students only)

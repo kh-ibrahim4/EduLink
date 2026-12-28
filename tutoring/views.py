@@ -15,7 +15,6 @@ from .models import AvailabilitySlot, Booking, Review
 
 
 def approved_tutors():
-    """BR-1: only approved tutors are shown."""
     return User.objects.filter(profile__role='tutor', profile__is_approved=True).select_related('profile')
 
 
@@ -92,7 +91,6 @@ def tutor_bookings(request):
 @require_POST
 @login_required
 def change_status(request, pk):
-    # Only the booking's student or tutor can reach it (BR-10).
     booking = get_object_or_404(
         Booking.objects.select_related('slot'),
         Q(student=request.user) | Q(slot__tutor=request.user),
@@ -113,7 +111,7 @@ def change_status(request, pk):
 @student_required
 def review_create(request, booking_pk):
     booking = get_object_or_404(Booking, pk=booking_pk, student=request.user)
-    if not booking.can_be_reviewed:  # BR-8
+    if not booking.can_be_reviewed:
         messages.error(request, 'You can review a session once, after it is done.')
         return redirect('tutoring:my_bookings')
 
@@ -124,8 +122,6 @@ def review_create(request, booking_pk):
         return redirect('tutoring:my_bookings')
     return render(request, 'tutoring/review_form.html', {'form': form, 'booking': booking})
 
-
-# ---------- Tutor pages ----------
 
 @tutor_required
 def dashboard(request):
@@ -142,7 +138,6 @@ def dashboard(request):
 
 @tutor_required
 def slot_list(request):
-    """Show the tutor's time slots and add a new one."""
     form = SlotForm(request.POST or None, instance=AvailabilitySlot(tutor=request.user))
     if request.method == 'POST' and form.is_valid():
         form.save()

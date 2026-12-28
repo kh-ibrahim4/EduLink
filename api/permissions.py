@@ -2,8 +2,6 @@ from rest_framework import permissions
 
 
 class IsStudent(permissions.BasePermission):
-    """Only users with the student role (BR-9)."""
-
     message = 'Only students can use this endpoint.'
 
     def has_permission(self, request, view):

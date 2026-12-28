@@ -3,8 +3,6 @@ from django.db import models
 
 
 class Profile(models.Model):
-    """Extra data for a user. The admin role is Django's superuser."""
-
     class Role(models.TextChoices):
         STUDENT = 'student', 'Student'
         TUTOR = 'tutor', 'Tutor'
@@ -14,7 +12,6 @@ class Profile(models.Model):
     phone = models.CharField(max_length=20, blank=True)
     bio = models.TextField(blank=True)
 
-    # Tutor fields (used when role = tutor)
     is_approved = models.BooleanField(default=False)
     specialization = models.CharField(max_length=100, blank=True)
     hourly_rate = models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True)

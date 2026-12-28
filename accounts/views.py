@@ -30,7 +30,6 @@ def login_view(request):
     if request.method == 'POST' and form.is_valid():
         login(request, form.get_user())
         messages.success(request, 'You are now logged in.')
-        # Only follow "next" if it points to this site (no open redirect).
         if url_has_allowed_host_and_scheme(next_url, {request.get_host()}, request.is_secure()):
             return redirect(next_url)
         return redirect('courses:home')
@@ -47,7 +46,7 @@ def logout_view(request):
 @login_required
 def profile(request):
     user_profile = getattr(request.user, 'profile', None)
-    if user_profile is None:  # the admin has no student/tutor profile
+    if user_profile is None:
         return redirect('admin:index')
 
     user_form = UserForm(request.POST or None, instance=request.user)

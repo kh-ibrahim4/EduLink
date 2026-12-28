@@ -84,8 +84,6 @@ class CourseTests(BaseTestCase):
 
 
 class PageSmokeTests(BaseTestCase):
-    """Every page opens without errors for the right user."""
-
     def assert_ok(self, *urls):
         for url in urls:
             self.assertEqual(self.client.get(url).status_code, 200, url)

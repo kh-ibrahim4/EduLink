@@ -16,7 +16,6 @@ class Category(models.Model):
 
 class CourseQuerySet(models.QuerySet):
     def visible(self):
-        """Published courses of approved tutors (BR-1)."""
         return self.filter(is_published=True, tutor__profile__is_approved=True)
 
 
@@ -78,7 +77,6 @@ class Enrollment(models.Model):
     class Meta:
         ordering = ['-enrolled_at']
         constraints = [
-            # BR-2: a student cannot enroll in the same course twice.
             models.UniqueConstraint(fields=['student', 'course'], name='unique_enrollment'),
         ]
 
@@ -87,7 +85,6 @@ class Enrollment(models.Model):
 
     @property
     def progress(self):
-        """BR-3: completed lessons / total lessons x 100."""
         total = self.course.lessons.count()
         if total == 0:
             return 0

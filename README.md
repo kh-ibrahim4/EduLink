@@ -39,7 +39,7 @@ Requirements: Python 3.11+ and MySQL 8 (or the MariaDB that ships with XAMPP).
 git clone <repository-url> edulink
 cd edulink
 python -m venv .venv
-.venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
@@ -151,14 +151,11 @@ A slot can have several bookings over time, but only one that is not cancelled.
 | POST | `/api/token/` | Get an authentication token | Any user |
 
 ```bash
-# Public: list published courses, then one course with its lessons
 curl http://127.0.0.1:8000/api/courses/
 curl http://127.0.0.1:8000/api/courses/1/
 
-# Get a token for the demo student
 curl -X POST http://127.0.0.1:8000/api/token/ -d "username=student&password=EduLink@2026"
 
-# Student: list own bookings, then book a free slot
 curl -H "Authorization: Token <token>" http://127.0.0.1:8000/api/bookings/
 curl -X POST http://127.0.0.1:8000/api/bookings/ -H "Authorization: Token <token>" -d "slot=2&note=Help with models"
 ```

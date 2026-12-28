@@ -51,4 +51,4 @@ class BookingSerializer(serializers.ModelSerializer):
                 note=validated_data.get('note', ''),
             )
         except ValidationError as error:
-            raise serializers.ValidationError({'slot': error.messages})
+            raise serializers.ValidationError({'slot': error.messages}) from error

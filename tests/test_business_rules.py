@@ -124,8 +124,13 @@ class BR7Transitions(BaseTestCase):
         self.assertEqual(booking.status, 'done')
 
     def test_forbidden_transitions(self):
-        for old, new in [('pending', 'done'), ('done', 'pending'), ('done', 'cancelled'),
-                         ('cancelled', 'confirmed'), ('confirmed', 'pending')]:
+        for old, new in [
+            ('pending', 'done'),
+            ('done', 'pending'),
+            ('done', 'cancelled'),
+            ('cancelled', 'confirmed'),
+            ('confirmed', 'pending'),
+        ]:
             booking = self.make_past_booking(old)
             with self.assertRaises(ValidationError, msg=f'{old} -> {new}'):
                 booking.change_status(new, self.tutor)
@@ -185,8 +190,7 @@ class BR8Reviews(BaseTestCase):
 
 class BR9Roles(BaseTestCase):
     def test_visitor_is_redirected_to_login(self):
-        for url in [reverse('courses:enroll', args=[self.course.pk]),
-                    reverse('tutoring:book', args=[self.tutor.pk])]:
+        for url in [reverse('courses:enroll', args=[self.course.pk]), reverse('tutoring:book', args=[self.tutor.pk])]:
             response = self.client.post(url)
             self.assertEqual(response.status_code, 302)
             self.assertIn('/accounts/login/', response.url)
@@ -201,17 +205,27 @@ class BR9Roles(BaseTestCase):
 
     def test_student_cannot_use_tutor_pages(self):
         self.login(self.student)
-        for name in ['courses:course_create', 'courses:tutor_courses', 'tutoring:slot_list',
-                     'tutoring:dashboard', 'tutoring:tutor_bookings']:
+        for name in [
+            'courses:course_create',
+            'courses:tutor_courses',
+            'tutoring:slot_list',
+            'tutoring:dashboard',
+            'tutoring:tutor_bookings',
+        ]:
             self.assertEqual(self.client.get(reverse(name)).status_code, 403, name)
 
 
 class BR10OwnDataOnly(BaseTestCase):
     def test_tutor_cannot_touch_others_data(self):
         self.login(self.other_tutor)
-        for name, obj in [('courses:course_edit', self.course), ('courses:course_delete', self.course),
-                          ('courses:lesson_edit', self.lesson1), ('courses:lesson_delete', self.lesson1),
-                          ('tutoring:slot_edit', self.slot), ('tutoring:slot_delete', self.slot)]:
+        for name, obj in [
+            ('courses:course_edit', self.course),
+            ('courses:course_delete', self.course),
+            ('courses:lesson_edit', self.lesson1),
+            ('courses:lesson_delete', self.lesson1),
+            ('tutoring:slot_edit', self.slot),
+            ('tutoring:slot_delete', self.slot),
+        ]:
             self.assertEqual(self.client.post(reverse(name, args=[obj.pk])).status_code, 404, name)
         url = reverse('courses:lesson_create', args=[self.course.pk])
         self.assertEqual(self.client.get(url).status_code, 404)

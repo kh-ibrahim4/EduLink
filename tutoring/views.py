@@ -23,9 +23,7 @@ def tutor_list(request):
     tutors = approved_tutors().annotate(avg_rating=Avg('slots__bookings__review__rating'))
     if query:
         tutors = tutors.filter(
-            Q(first_name__icontains=query)
-            | Q(last_name__icontains=query)
-            | Q(profile__specialization__icontains=query)
+            Q(first_name__icontains=query) | Q(last_name__icontains=query) | Q(profile__specialization__icontains=query)
         )
     page = Paginator(tutors.order_by('first_name', 'id'), 9).get_page(request.GET.get('page'))
     return render(request, 'tutoring/tutor_list.html', {'page': page, 'query': query})

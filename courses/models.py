@@ -26,7 +26,9 @@ class Course(models.Model):
         ADVANCED = 'advanced', 'Advanced'
 
     tutor = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='courses',
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='courses',
         limit_choices_to={'profile__role': 'tutor'},
     )
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='courses')
@@ -67,7 +69,9 @@ class Lesson(models.Model):
 
 class Enrollment(models.Model):
     student = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='enrollments',
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='enrollments',
         limit_choices_to={'profile__role': 'student'},
     )
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='enrollments')

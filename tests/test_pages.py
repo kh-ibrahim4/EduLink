@@ -10,8 +10,15 @@ from .base import PASSWORD, BaseTestCase, future_date
 
 class AccountTests(BaseTestCase):
     def register(self, **extra):
-        data = {'username': 'newuser', 'first_name': 'New', 'last_name': 'User', 'email': 'new@example.com',
-                'password1': PASSWORD, 'password2': PASSWORD, **extra}
+        data = {
+            'username': 'newuser',
+            'first_name': 'New',
+            'last_name': 'User',
+            'email': 'new@example.com',
+            'password1': PASSWORD,
+            'password2': PASSWORD,
+            **extra,
+        }
         return self.client.post(reverse('accounts:register'), data)
 
     def test_new_tutor_is_unapproved(self):
@@ -71,8 +78,13 @@ class CourseTests(BaseTestCase):
 
     def test_tutor_creates_course_and_lesson(self):
         self.login(self.tutor)
-        data = {'title': 'New course', 'category': self.category.pk, 'level': 'beginner',
-                'price': '5', 'description': 'd'}
+        data = {
+            'title': 'New course',
+            'category': self.category.pk,
+            'level': 'beginner',
+            'price': '5',
+            'description': 'd',
+        }
         self.client.post(reverse('courses:course_create'), data)
         course = Course.objects.get(title='New course')
         self.assertEqual(course.tutor, self.tutor)
@@ -90,10 +102,13 @@ class PageSmokeTests(BaseTestCase):
 
     def test_public_pages(self):
         self.assert_ok(
-            reverse('courses:home'), reverse('courses:course_list'),
+            reverse('courses:home'),
+            reverse('courses:course_list'),
             reverse('courses:course_detail', args=[self.course.pk]),
-            reverse('tutoring:tutor_list'), reverse('tutoring:tutor_detail', args=[self.tutor.pk]),
-            reverse('accounts:login'), reverse('accounts:register'),
+            reverse('tutoring:tutor_list'),
+            reverse('tutoring:tutor_detail', args=[self.tutor.pk]),
+            reverse('accounts:login'),
+            reverse('accounts:register'),
         )
 
     def test_student_pages(self):
@@ -102,7 +117,9 @@ class PageSmokeTests(BaseTestCase):
         Booking.book(self.student, self.slot.pk)
         self.login(self.student)
         self.assert_ok(
-            reverse('courses:my_courses'), reverse('courses:favorites'), reverse('tutoring:my_bookings'),
+            reverse('courses:my_courses'),
+            reverse('courses:favorites'),
+            reverse('tutoring:my_bookings'),
             reverse('courses:course_detail', args=[self.course.pk]),
             reverse('courses:lesson_detail', args=[self.lesson1.pk]),
             reverse('tutoring:review_create', args=[done.pk]),
@@ -115,9 +132,13 @@ class PageSmokeTests(BaseTestCase):
         free = self.make_slot(self.tutor, days=6)
         self.login(self.tutor)
         self.assert_ok(
-            reverse('tutoring:dashboard'), reverse('tutoring:slot_list'), reverse('tutoring:tutor_bookings'),
-            reverse('tutoring:slot_edit', args=[free.pk]), reverse('tutoring:slot_delete', args=[free.pk]),
-            reverse('courses:tutor_courses'), reverse('courses:course_create'),
+            reverse('tutoring:dashboard'),
+            reverse('tutoring:slot_list'),
+            reverse('tutoring:tutor_bookings'),
+            reverse('tutoring:slot_edit', args=[free.pk]),
+            reverse('tutoring:slot_delete', args=[free.pk]),
+            reverse('courses:tutor_courses'),
+            reverse('courses:course_create'),
             reverse('courses:course_edit', args=[self.course.pk]),
             reverse('courses:course_delete', args=[self.course.pk]),
             reverse('courses:course_detail', args=[self.course.pk]),
@@ -155,8 +176,15 @@ class AdminTests(BaseTestCase):
     def test_admin_lists_open(self):
         Enrollment.objects.create(student=self.student, course=self.course)
         self.make_past_booking('done')
-        for name in ['accounts_profile', 'courses_category', 'courses_course', 'courses_enrollment',
-                     'tutoring_availabilityslot', 'tutoring_booking', 'tutoring_review']:
+        for name in [
+            'accounts_profile',
+            'courses_category',
+            'courses_course',
+            'courses_enrollment',
+            'tutoring_availabilityslot',
+            'tutoring_booking',
+            'tutoring_review',
+        ]:
             response = self.client.get(reverse(f'admin:{name}_changelist'), {'q': 'a'})
             self.assertEqual(response.status_code, 200, name)
 
@@ -168,8 +196,15 @@ class AdminTests(BaseTestCase):
         self.assertEqual(booking.status, 'done')
 
     def test_admin_rejects_a_student_as_course_tutor(self):
-        data = {'title': 'Wrong owner', 'tutor': self.student.pk, 'category': self.category.pk,
-                'level': 'beginner', 'price': '0', 'description': 'd',
-                'lessons-TOTAL_FORMS': 0, 'lessons-INITIAL_FORMS': 0}
+        data = {
+            'title': 'Wrong owner',
+            'tutor': self.student.pk,
+            'category': self.category.pk,
+            'level': 'beginner',
+            'price': '0',
+            'description': 'd',
+            'lessons-TOTAL_FORMS': 0,
+            'lessons-INITIAL_FORMS': 0,
+        }
         self.client.post(reverse('admin:courses_course_add'), data)
         self.assertFalse(Course.objects.filter(title='Wrong owner').exists())

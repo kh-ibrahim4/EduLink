@@ -42,12 +42,22 @@ class Command(BaseCommand):
             User.objects.create_superuser('admin', 'admin@example.com', PASSWORD)
 
         tutor = self.make_user(
-            'tutor', 'Sara', 'Nasser', role='tutor', is_approved=True,
-            specialization='Web Development', hourly_rate=25, bio='Django developer and tutor.',
+            'tutor',
+            'Sara',
+            'Nasser',
+            role='tutor',
+            is_approved=True,
+            specialization='Web Development',
+            hourly_rate=25,
+            bio='Django developer and tutor.',
         )
         self.make_user(
-            'pending_tutor', 'Omar', 'Saleh', role='tutor',
-            specialization='Mathematics', hourly_rate=15,
+            'pending_tutor',
+            'Omar',
+            'Saleh',
+            role='tutor',
+            specialization='Mathematics',
+            hourly_rate=15,
         )
         student = self.make_user('student', 'Lina', 'Hasan', role='student')
 
@@ -57,14 +67,19 @@ class Command(BaseCommand):
                 title=title,
                 tutor=tutor,
                 defaults={
-                    'category': category, 'level': level, 'price': price, 'is_published': True,
+                    'category': category,
+                    'level': level,
+                    'price': price,
+                    'is_published': True,
                     'description': f'{title}: a practical course with short, clear lessons and examples.',
                 },
             )
             if created:
                 for order, name in enumerate(['Introduction', 'Core concepts', 'Practice'], start=1):
                     Lesson.objects.create(
-                        course=course, order=order, title=name,
+                        course=course,
+                        order=order,
+                        title=name,
                         content=f'{name} of "{title}".\nRead the notes, then try the exercise yourself.',
                     )
 

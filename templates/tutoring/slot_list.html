@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
 {% block title %}My available times{% endblock %}
 {% block content %}
-<h1 class="h3 mb-3">My available times</h1>
+<div class="page-head"><h1>My available times</h1></div>
 <div class="row g-4">
   <div class="col-lg-4">
-    <div class="card">
+    <div class="card sticky-side">
       <div class="card-body">
-        <h2 class="h5">Add a time</h2>
+        <h2 class="h5 mb-3">Add a time</h2>
         <form method="post" novalidate>
           {% csrf_token %}
           {% include 'includes/form_fields.html' %}
@@ -16,26 +16,28 @@
     </div>
   </div>
   <div class="col-lg-8">
-    <ul class="list-group">
+    <div class="d-grid gap-2">
       {% for slot in slots %}
-        <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
-          <span>
-            {{ slot.date|date:"D, M d, Y" }} &middot; {{ slot.start_time|time:"H:i" }}&ndash;{{ slot.end_time|time:"H:i" }}
-            {% if slot.is_booked %}<span class="badge text-bg-primary">Booked</span>
-            {% elif slot.has_started %}<span class="badge text-bg-secondary">Past</span>
-            {% else %}<span class="badge text-bg-success">Free</span>{% endif %}
-          </span>
+        <div class="lesson-row flex-wrap">
+          <span class="icon-box"><i class="bi bi-calendar-event"></i></span>
+          <div class="flex-grow-1">
+            <div class="fw-bold">{{ slot.date|date:"D, M d, Y" }}</div>
+            <div class="text-muted small">{{ slot.start_time|time:"H:i" }}&ndash;{{ slot.end_time|time:"H:i" }}</div>
+          </div>
+          {% if slot.is_booked %}<span class="badge rounded-pill text-bg-primary">Booked</span>
+          {% elif slot.has_started %}<span class="badge rounded-pill text-bg-secondary">Past</span>
+          {% else %}<span class="badge rounded-pill text-bg-success">Free</span>{% endif %}
           {% if not slot.is_booked %}
             <span>
               <a class="btn btn-sm btn-outline-secondary" href="{% url 'tutoring:slot_edit' slot.pk %}">Edit</a>
               <a class="btn btn-sm btn-outline-danger" href="{% url 'tutoring:slot_delete' slot.pk %}">Delete</a>
             </span>
           {% endif %}
-        </li>
+        </div>
       {% empty %}
-        <li class="list-group-item text-muted">No times yet.</li>
+        {% include 'includes/empty.html' with icon='calendar-plus' text='No times yet.' %}
       {% endfor %}
-    </ul>
+    </div>
   </div>
 </div>
 {% endblock %}

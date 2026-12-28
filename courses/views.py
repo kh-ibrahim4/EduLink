@@ -7,6 +7,7 @@ from django.views.decorators.http import require_POST
 
 from accounts.decorators import student_required, tutor_required
 from tutoring.models import Review
+from tutoring.views import approved_tutors
 
 from . import favorites
 from .forms import CourseForm, LessonForm
@@ -20,7 +21,16 @@ def is_student(user):
 
 def home(request):
     courses = Course.objects.visible().select_related('category', 'tutor')[:3]
-    return render(request, 'courses/home.html', {'courses': courses})
+    visible = Course.objects.visible()
+    published = Q(courses__is_published=True, courses__tutor__profile__is_approved=True)
+    context = {
+        'courses': courses,
+        'course_count': visible.count(),
+        'lesson_count': Lesson.objects.filter(course__in=visible).count(),
+        'tutor_count': approved_tutors().count(),
+        'categories': Category.objects.annotate(total=Count('courses', filter=published)).filter(total__gt=0),
+    }
+    return render(request, 'courses/home.html', context)
 
 
 def course_list(request):

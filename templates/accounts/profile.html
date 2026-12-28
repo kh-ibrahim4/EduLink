@@ -1,23 +1,36 @@
 {% extends 'base.html' %}
+{% load edulink_extras %}
 {% block title %}My profile{% endblock %}
 {% block content %}
-<div class="card mx-auto" style="max-width: 36rem">
-  <div class="card-body">
-    <h1 class="h3">My profile</h1>
-    <p>
-      <span class="badge text-bg-secondary">{{ user.profile.get_role_display }}</span>
-      {% if user.profile.is_tutor %}
-        {% if user.profile.is_approved %}<span class="badge text-bg-success">Approved</span>
-        {% else %}<span class="badge text-bg-warning">Waiting for admin approval</span>{% endif %}
-      {% endif %}
-      <span class="text-muted small">Joined {{ user.date_joined|date:"M d, Y" }}</span>
-    </p>
-    <form method="post" novalidate>
-      {% csrf_token %}
-      {% include 'includes/form_fields.html' with form=user_form %}
-      {% include 'includes/form_fields.html' with form=profile_form %}
-      <button type="submit" class="btn btn-primary">Save changes</button>
-    </form>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card text-center">
+      <div class="card-body py-5">
+        <span class="avatar avatar-xl mb-3">{{ user|initials }}</span>
+        <h2 class="h4">{{ user.get_full_name|default:user.username }}</h2>
+        <p class="d-flex justify-content-center gap-2">
+          <span class="chip">{{ user.profile.get_role_display }}</span>
+          {% if user.profile.is_tutor %}
+            {% if user.profile.is_approved %}<span class="badge rounded-pill text-bg-success align-self-center">Approved</span>
+            {% else %}<span class="badge rounded-pill text-bg-warning align-self-center">Waiting for admin approval</span>{% endif %}
+          {% endif %}
+        </p>
+        <p class="text-muted small mb-0">Joined {{ user.date_joined|date:"M d, Y" }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body p-md-5">
+        <h1 class="h3 mb-4">My profile</h1>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include 'includes/form_fields.html' with form=user_form %}
+          {% include 'includes/form_fields.html' with form=profile_form %}
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </form>
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}

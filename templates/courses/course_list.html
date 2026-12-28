@@ -1,38 +1,44 @@
 {% extends 'base.html' %}
 {% block title %}Courses{% endblock %}
 {% block content %}
-<h1 class="h3 mb-3">Courses</h1>
-<form method="get" class="row g-2 mb-4">
-  <div class="col-12 col-md-5">
-    <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search courses..." aria-label="Search">
+<div class="page-head">
+  <div>
+    <h1>Courses</h1>
+    <p class="text-muted mb-0">{{ page.paginator.count }} course{{ page.paginator.count|pluralize }} found</p>
   </div>
-  <div class="col-6 col-md-3">
-    <select name="category" class="form-select" aria-label="Category">
-      <option value="">All categories</option>
-      {% for category in categories %}
-        <option value="{{ category.pk }}" {% if category_id == category.pk|stringformat:"d" %}selected{% endif %}>{{ category.name }}</option>
-      {% endfor %}
-    </select>
-  </div>
-  <div class="col-6 col-md-2">
-    <select name="level" class="form-select" aria-label="Level">
-      <option value="">All levels</option>
-      {% for value, label in levels %}
-        <option value="{{ value }}" {% if level == value %}selected{% endif %}>{{ label }}</option>
-      {% endfor %}
-    </select>
-  </div>
-  <div class="col-12 col-md-2 d-grid">
-    <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Search</button>
+</div>
+<form method="get" class="card mb-4">
+  <div class="card-body row g-2">
+    <div class="col-12 col-md-5">
+      <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search courses..." aria-label="Search">
+    </div>
+    <div class="col-6 col-md-3">
+      <select name="category" class="form-select" aria-label="Category">
+        <option value="">All categories</option>
+        {% for category in categories %}
+          <option value="{{ category.pk }}" {% if category_id == category.pk|stringformat:"d" %}selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <select name="level" class="form-select" aria-label="Level">
+        <option value="">All levels</option>
+        {% for value, label in levels %}
+          <option value="{{ value }}" {% if level == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-12 col-md-2 d-grid">
+      <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Search</button>
+    </div>
   </div>
 </form>
 
-<p class="text-muted">{{ page.paginator.count }} course{{ page.paginator.count|pluralize }} found</p>
-<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 mb-4">
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
   {% for course in page %}
     {% include 'includes/course_card.html' %}
   {% empty %}
-    <p class="text-muted">No courses match your search.</p>
+    <div class="col-12">{% include 'includes/empty.html' with icon='search' text='No courses match your search.' %}</div>
   {% endfor %}
 </div>
 {% include 'includes/pagination.html' %}

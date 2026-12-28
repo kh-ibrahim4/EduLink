@@ -2,26 +2,32 @@
 {% load edulink_extras %}
 {% block title %}Tutors{% endblock %}
 {% block content %}
-<h1 class="h3 mb-3">Our tutors</h1>
-<form method="get" class="input-group mb-4" style="max-width: 30rem">
-  <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Name or specialization" aria-label="Search">
-  <button type="submit" class="btn btn-primary">Search</button>
-</form>
-<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+<div class="page-head">
+  <div>
+    <h1>Our tutors</h1>
+    <p class="text-muted mb-0">Approved by the administration.</p>
+  </div>
+  <form method="get" class="d-flex gap-2 flex-grow-1 justify-content-end" style="max-width: 28rem">
+    <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Name or specialization" aria-label="Search">
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+</div>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 mb-4">
   {% for tutor in page %}
     <div class="col">
-      <div class="card h-100">
-        <div class="card-body">
-          <h2 class="h5">{{ tutor.get_full_name|default:tutor.username }}</h2>
-          <p class="mb-1">{{ tutor.profile.specialization }}</p>
+      <article class="card h-100 lift text-center">
+        <div class="card-body p-4">
+          <span class="avatar avatar-xl mb-3">{{ tutor|initials }}</span>
+          <h2 class="h5 mb-1">{{ tutor.get_full_name|default:tutor.username }}</h2>
+          <p><span class="chip">{{ tutor.profile.specialization }}</span></p>
           <p class="mb-1">{{ tutor.avg_rating|rating_stars }}</p>
-          <p><strong>${{ tutor.profile.hourly_rate }}</strong> / hour</p>
-          <a class="btn btn-primary btn-sm" href="{% url 'tutoring:tutor_detail' tutor.pk %}">View and book</a>
+          <p><span class="price">${{ tutor.profile.hourly_rate }}</span> <span class="text-muted">/ hour</span></p>
+          <a class="btn btn-primary w-100" href="{% url 'tutoring:tutor_detail' tutor.pk %}">View and book</a>
         </div>
-      </div>
+      </article>
     </div>
   {% empty %}
-    <p class="text-muted">No tutors found.</p>
+    <div class="col-12">{% include 'includes/empty.html' with icon='people' text='No tutors found.' %}</div>
   {% endfor %}
 </div>
 {% include 'includes/pagination.html' %}

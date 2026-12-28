@@ -2,17 +2,22 @@
 {% load edulink_extras %}
 {% block title %}My bookings{% endblock %}
 {% block content %}
-<h1 class="h3 mb-3">My bookings</h1>
-<div class="table-responsive">
-  <table class="table bg-white align-middle">
+<div class="page-head"><h1>My bookings</h1></div>
+<div class="panel">
+  <table class="table table-hover table-stack align-middle">
     <thead><tr><th>Tutor</th><th>Time</th><th class="d-none d-md-table-cell">Note</th><th>Status</th><th></th></tr></thead>
     <tbody>
       {% for booking in bookings %}
         <tr>
-          <td>{{ booking.slot.tutor.get_full_name|default:booking.slot.tutor.username }}</td>
-          <td>{{ booking.slot.date|date:"M d, Y" }} {{ booking.slot.start_time|time:"H:i" }}</td>
-          <td class="d-none d-md-table-cell">{{ booking.note|truncatewords:10 }}</td>
-          <td>{% include 'includes/status_badge.html' %}</td>
+          <td data-label="Tutor">
+            <span class="d-inline-flex align-items-center gap-2 fw-semibold">
+              <span class="avatar">{{ booking.slot.tutor|initials }}</span>
+              {{ booking.slot.tutor.get_full_name|default:booking.slot.tutor.username }}
+            </span>
+          </td>
+          <td data-label="Time">{{ booking.slot.date|date:"M d, Y" }} {{ booking.slot.start_time|time:"H:i" }}</td>
+          <td class="d-none d-md-table-cell text-muted">{{ booking.note|truncatewords:10 }}</td>
+          <td data-label="Status">{% include 'includes/status_badge.html' %}</td>
           <td class="text-end">
             {% include 'includes/booking_actions.html' %}
             {% if booking.can_be_reviewed %}

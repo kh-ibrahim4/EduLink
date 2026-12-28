@@ -38,7 +38,7 @@ Supervised by Eng. Alaa Emad Al-Hout, 2026-2027.
 
 **Under the hood:** ten business rules enforced on the server, row locking against double booking, a REST API with
 token authentication, a `role_required` decorator, a last-activity middleware, session-based favorites, a custom
-`rating_stars` template filter and a responsive layout.
+`rating_stars` template filter and a responsive layout with light and dark themes.
 
 ## Screenshots
 
@@ -58,6 +58,10 @@ token authentication, a `role_required` decorator, a last-activity middleware, s
 
 Every page is shown and explained in the [user guide](docs/USER_GUIDE.md).
 
+| Light | Dark |
+|---|---|
+| ![Dashboard in light theme](docs/screenshots/tutor-dashboard.jpg) | ![Dashboard in dark theme](docs/screenshots/dark-dashboard.jpg) |
+
 ## Tech stack
 
 | Layer | Technology |
@@ -65,7 +69,7 @@ Every page is shown and explained in the [user guide](docs/USER_GUIDE.md).
 | Backend | Python 3.11, Django 5.2 (function-based views) |
 | API | Django REST Framework, session and token authentication |
 | Database | MySQL (SQLite on PythonAnywhere) |
-| Frontend | Django templates, Bootstrap 5, Bootstrap Icons |
+| Frontend | Django templates, Bootstrap 5, Bootstrap Icons, custom design system |
 | Quality | Ruff, djLint, coverage.py, pre-commit, GitHub Actions, Dependabot |
 
 ## Getting started

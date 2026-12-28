@@ -1,0 +1,6 @@
+-r requirements.txt
+coverage==7.18.1
+django-upgrade==1.33.0
+djlint==1.54.22
+pre_commit==4.7.0
+ruff==0.17.8

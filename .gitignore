@@ -12,3 +12,6 @@ media/
 .vscode/
 Thumbs.db
 .DS_Store
+.coverage
+htmlcov/
+.ruff_cache/

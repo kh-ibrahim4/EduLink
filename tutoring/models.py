@@ -13,7 +13,10 @@ def is_approved_tutor(user):
 
 
 class AvailabilitySlot(models.Model):
-    tutor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='slots')
+    tutor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='slots',
+        limit_choices_to={'profile__role': 'tutor'},
+    )
     date = models.DateField()
     start_time = models.TimeField()
     end_time = models.TimeField()
@@ -76,7 +79,10 @@ class Booking(models.Model):
         Status.DONE: (),
     }
 
-    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='bookings')
+    student = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='bookings',
+        limit_choices_to={'profile__role': 'student'},
+    )
     # Not one-to-one: a slot can be booked again after a cancellation (BR-6).
     slot = models.ForeignKey(AvailabilitySlot, on_delete=models.PROTECT, related_name='bookings')
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)

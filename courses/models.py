@@ -26,7 +26,10 @@ class Course(models.Model):
         INTERMEDIATE = 'intermediate', 'Intermediate'
         ADVANCED = 'advanced', 'Advanced'
 
-    tutor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='courses')
+    tutor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='courses',
+        limit_choices_to={'profile__role': 'tutor'},
+    )
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='courses')
     title = models.CharField(max_length=200)
     description = models.TextField()
@@ -64,7 +67,10 @@ class Lesson(models.Model):
 
 
 class Enrollment(models.Model):
-    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='enrollments')
+    student = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='enrollments',
+        limit_choices_to={'profile__role': 'student'},
+    )
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='enrollments')
     completed_lessons = models.ManyToManyField(Lesson, blank=True, related_name='completed_by')
     enrolled_at = models.DateTimeField(auto_now_add=True)

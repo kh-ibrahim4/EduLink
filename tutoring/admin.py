@@ -20,6 +20,11 @@ class BookingAdmin(admin.ModelAdmin):
     list_filter = ('status',)
     search_fields = ('student__username', 'slot__tutor__username', 'note')
     list_select_related = ('student', 'slot__tutor')
+    # BR-7: the status is changed only by the student or tutor, on the website.
+    readonly_fields = ('student', 'slot', 'status', 'created_at')
+
+    def has_add_permission(self, request):
+        return False
 
 
 @admin.register(Review)

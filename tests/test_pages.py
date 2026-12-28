@@ -161,3 +161,17 @@ class AdminTests(BaseTestCase):
                      'tutoring_availabilityslot', 'tutoring_booking', 'tutoring_review']:
             response = self.client.get(reverse(f'admin:{name}_changelist'), {'q': 'a'})
             self.assertEqual(response.status_code, 200, name)
+
+    def test_admin_cannot_change_booking_status(self):
+        booking = self.make_past_booking('done')
+        url = reverse('admin:tutoring_booking_change', args=[booking.pk])
+        self.client.post(url, {'status': 'pending', 'note': 'x'})
+        booking.refresh_from_db()
+        self.assertEqual(booking.status, 'done')
+
+    def test_admin_rejects_a_student_as_course_tutor(self):
+        data = {'title': 'Wrong owner', 'tutor': self.student.pk, 'category': self.category.pk,
+                'level': 'beginner', 'price': '0', 'description': 'd',
+                'lessons-TOTAL_FORMS': 0, 'lessons-INITIAL_FORMS': 0}
+        self.client.post(reverse('admin:courses_course_add'), data)
+        self.assertFalse(Course.objects.filter(title='Wrong owner').exists())

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Favorites{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">My favorite courses</h1>
+<div class="row row-cols-1 row-cols-md-3 g-3">
+  {% for course in courses %}
+    {% include 'includes/course_card.html' %}
+  {% empty %}
+    <p class="text-muted">No favorites yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

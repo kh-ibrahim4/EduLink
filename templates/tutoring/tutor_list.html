@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load edulink_extras %}
+{% block title %}Tutors{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Our tutors</h1>
+<form method="get" class="input-group mb-4" style="max-width: 30rem">
+  <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Name or specialization" aria-label="Search">
+  <button type="submit" class="btn btn-primary">Search</button>
+</form>
+<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+  {% for tutor in page %}
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="h5">{{ tutor.get_full_name|default:tutor.username }}</h2>
+          <p class="mb-1">{{ tutor.profile.specialization }}</p>
+          <p class="mb-1">{{ tutor.avg_rating|rating_stars }}</p>
+          <p><strong>${{ tutor.profile.hourly_rate }}</strong> / hour</p>
+          <a class="btn btn-primary btn-sm" href="{% url 'tutoring:tutor_detail' tutor.pk %}">View and book</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">No tutors found.</p>
+  {% endfor %}
+</div>
+{% include 'includes/pagination.html' %}
+{% endblock %}

@@ -1,0 +1,50 @@
+:root {
+  --navy: #1f3a5f;
+  --teal: #0f9ba8;
+  --amber: #f2a007;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f7fa;
+}
+
+main {
+  flex: 1;
+}
+
+.navbar-edulink {
+  background: var(--navy);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--teal);
+  --bs-btn-border-color: var(--teal);
+  --bs-btn-hover-bg: #0c7f8a;
+  --bs-btn-hover-border-color: #0c7f8a;
+  --bs-btn-active-bg: #0c7f8a;
+  --bs-btn-disabled-bg: var(--teal);
+  --bs-btn-disabled-border-color: var(--teal);
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  color: #fff;
+  border-radius: 1rem;
+}
+
+.card {
+  border: 0;
+  box-shadow: 0 2px 8px rgba(31, 58, 95, 0.08);
+}
+
+.stars {
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+.lesson-content {
+  white-space: pre-line;
+}

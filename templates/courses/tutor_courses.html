@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}My courses{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">My courses</h1>
+  <a class="btn btn-primary" href="{% url 'courses:course_create' %}"><i class="bi bi-plus-lg"></i> New course</a>
+</div>
+<div class="table-responsive">
+  <table class="table table-hover bg-white align-middle">
+    <thead><tr><th>Title</th><th>Category</th><th>Lessons</th><th>Students</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for course in courses %}
+        <tr>
+          <td><a href="{% url 'courses:course_detail' course.pk %}">{{ course.title }}</a></td>
+          <td>{{ course.category.name }}</td>
+          <td>{{ course.lesson_count }}</td>
+          <td>{{ course.student_count }}</td>
+          <td>{% if course.is_published %}<span class="badge text-bg-success">Published</span>{% else %}<span class="badge text-bg-secondary">Draft</span>{% endif %}</td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'courses:course_edit' course.pk %}">Edit</a>
+            <a class="btn btn-sm btn-outline-danger" href="{% url 'courses:course_delete' course.pk %}">Delete</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-muted">No courses yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

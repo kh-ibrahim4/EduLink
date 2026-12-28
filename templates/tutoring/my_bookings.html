@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load edulink_extras %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">My bookings</h1>
+<div class="table-responsive">
+  <table class="table bg-white align-middle">
+    <thead><tr><th>Tutor</th><th>Time</th><th class="d-none d-md-table-cell">Note</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for booking in bookings %}
+        <tr>
+          <td>{{ booking.slot.tutor.get_full_name|default:booking.slot.tutor.username }}</td>
+          <td>{{ booking.slot.date|date:"M d, Y" }} {{ booking.slot.start_time|time:"H:i" }}</td>
+          <td class="d-none d-md-table-cell">{{ booking.note|truncatewords:10 }}</td>
+          <td>{% include 'includes/status_badge.html' %}</td>
+          <td class="text-end">
+            {% include 'includes/booking_actions.html' %}
+            {% if booking.can_be_reviewed %}
+              <a class="btn btn-sm btn-warning" href="{% url 'tutoring:review_create' booking.pk %}">Write a review</a>
+            {% elif booking.review %}
+              {{ booking.review.rating|rating_stars }}
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-muted">No bookings yet. <a href="{% url 'tutoring:tutor_list' %}">Find a tutor</a>.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

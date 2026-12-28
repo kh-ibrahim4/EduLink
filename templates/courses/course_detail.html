@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load edulink_extras %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <span class="badge text-bg-light">{{ course.category.name }}</span>
+    <span class="badge text-bg-secondary">{{ course.get_level_display }}</span>
+    {% if not course.is_published %}<span class="badge text-bg-warning">Draft</span>{% endif %}
+    <h1 class="h2 mt-2">{{ course.title }}</h1>
+    <p>{{ course.description|linebreaksbr }}</p>
+    <p class="text-muted small">Added {{ course.created_at|date:"M d, Y" }} &middot; {{ lessons|length }} lesson{{ lessons|length|pluralize }}</p>
+
+    {% if enrollment %}
+      <div class="progress mb-1" role="progressbar" aria-valuenow="{{ enrollment.progress }}" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar bg-success" style="width: {{ enrollment.progress }}%"></div>
+      </div>
+      <p class="small">{{ enrollment.progress }}% completed</p>
+    {% endif %}
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="h4 mb-0">Lessons</h2>
+      {% if is_owner %}<a class="btn btn-primary btn-sm" href="{% url 'courses:lesson_create' course.pk %}">Add lesson</a>{% endif %}
+    </div>
+    <ul class="list-group">
+      {% for lesson in lessons %}
+        <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+          <span>
+            {% if lesson.pk in completed_ids %}<i class="bi bi-check-circle-fill text-success" title="Completed"></i>{% endif %}
+            {% if enrollment or is_owner %}<a href="{% url 'courses:lesson_detail' lesson.pk %}">{{ lesson.order }}. {{ lesson.title }}</a>
+            {% else %}<i class="bi bi-lock"></i> {{ lesson.order }}. {{ lesson.title }}{% endif %}
+          </span>
+          {% if is_owner %}
+            <span class="text-nowrap">
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'courses:lesson_edit' lesson.pk %}">Edit</a>
+              <a class="btn btn-sm btn-outline-danger" href="{% url 'courses:lesson_delete' lesson.pk %}">Delete</a>
+            </span>
+          {% endif %}
+        </li>
+      {% empty %}
+        <li class="list-group-item text-muted">No lessons yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <aside class="col-lg-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <p class="h3">{% if course.price %}${{ course.price }}{% else %}Free{% endif %}</p>
+        {% if is_owner %}
+          <a class="btn btn-primary w-100 mb-2" href="{% url 'courses:course_edit' course.pk %}">Edit course</a>
+          <a class="btn btn-outline-danger w-100" href="{% url 'courses:course_delete' course.pk %}">Delete course</a>
+        {% elif enrollment %}
+          <p class="text-success"><i class="bi bi-check2"></i> You are enrolled.</p>
+        {% elif can_enroll %}
+          <form method="post" action="{% url 'courses:enroll' course.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary w-100">Enroll</button>
+          </form>
+        {% endif %}
+        {% if user.profile.is_student %}
+          <form method="post" action="{% url 'courses:toggle_favorite' course.pk %}" class="mt-2">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-secondary w-100">
+              <i class="bi bi-heart{% if is_favorite %}-fill text-danger{% endif %}"></i>
+              {% if is_favorite %}Remove from favorites{% else %}Add to favorites{% endif %}
+            </button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h6 text-muted">Tutor</h2>
+        <p class="h5">{{ course.tutor.get_full_name|default:course.tutor.username }}</p>
+        <p class="mb-1">{{ course.tutor.profile.specialization }}</p>
+        <p>{{ tutor_rating|rating_stars }}</p>
+        {% if course.tutor.profile.is_approved and not is_owner %}
+          <p class="small text-muted">Stuck on a lesson? Book a private session.</p>
+          <a class="btn btn-warning w-100" href="{% url 'tutoring:tutor_detail' course.tutor.pk %}">Book a session</a>
+        {% endif %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

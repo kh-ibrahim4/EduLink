@@ -22,9 +22,7 @@ class ApiTests(BaseTestCase, APITestCase):
         self.assertNotIn('content', response.data['lessons'][0])
 
     def test_hidden_course_is_404(self):
-        draft = Course.objects.create(
-            tutor=self.tutor, category=self.category, title='Draft', description='d'
-        )
+        draft = Course.objects.create(tutor=self.tutor, category=self.category, title='Draft', description='d')
         response = self.client.get(reverse('api:course_detail', args=[draft.pk]))
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
 
@@ -59,6 +57,6 @@ class ApiTests(BaseTestCase, APITestCase):
 
     def test_token_authentication(self):
         response = self.client.post(reverse('api:token'), {'username': 'student', 'password': PASSWORD})
-        self.client.credentials(HTTP_AUTHORIZATION=f"Token {response.data['token']}")
+        self.client.credentials(HTTP_AUTHORIZATION=f'Token {response.data["token"]}')
         response = self.client.get(reverse('api:booking_list'))
         self.assertEqual(response.status_code, status.HTTP_200_OK)

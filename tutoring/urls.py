@@ -11,7 +11,6 @@ urlpatterns = [
     path('my-bookings/', views.my_bookings, name='my_bookings'),
     path('bookings/<int:pk>/status/', views.change_status, name='change_status'),
     path('bookings/<int:booking_pk>/review/', views.review_create, name='review_create'),
-
     path('teach/dashboard/', views.dashboard, name='dashboard'),
     path('teach/bookings/', views.tutor_bookings, name='tutor_bookings'),
     path('teach/slots/', views.slot_list, name='slot_list'),

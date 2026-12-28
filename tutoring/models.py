@@ -14,7 +14,9 @@ def is_approved_tutor(user):
 
 class AvailabilitySlot(models.Model):
     tutor = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='slots',
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='slots',
         limit_choices_to={'profile__role': 'tutor'},
     )
     date = models.DateField()
@@ -76,7 +78,9 @@ class Booking(models.Model):
     }
 
     student = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='bookings',
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='bookings',
         limit_choices_to={'profile__role': 'student'},
     )
     slot = models.ForeignKey(AvailabilitySlot, on_delete=models.PROTECT, related_name='bookings')
@@ -129,13 +133,13 @@ class Booking(models.Model):
 
         allowed = []
         for new_status in self.TRANSITIONS[self.status]:
-            if new_status == self.Status.CONFIRMED and is_tutor:
+            can_confirm = new_status == self.Status.CONFIRMED and is_tutor
+            can_finish = new_status == self.Status.DONE and is_tutor and self.slot.ends_at <= timezone.now()
+            can_cancel = new_status == self.Status.CANCELLED and (
+                self.status == self.Status.PENDING or not self.slot.has_started
+            )
+            if can_confirm or can_finish or can_cancel:
                 allowed.append(new_status)
-            elif new_status == self.Status.DONE and is_tutor and self.slot.ends_at <= timezone.now():
-                allowed.append(new_status)
-            elif new_status == self.Status.CANCELLED:
-                if self.status == self.Status.PENDING or not self.slot.has_started:
-                    allowed.append(new_status)
         return allowed
 
     def change_status(self, new_status, user):

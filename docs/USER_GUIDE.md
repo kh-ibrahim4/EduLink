@@ -6,6 +6,7 @@ Screenshots use the demo data from `python manage.py seed_demo`, with a few extr
 - [Student](#student)
 - [Tutor](#tutor)
 - [Admin](#admin)
+- [Dark theme](#dark-theme)
 - [Mobile](#mobile)
 
 ## Visitor
@@ -199,6 +200,13 @@ Select tutors and run **Approve selected tutors**. Unapproved tutors stay hidden
 Search, and filter by publication, level and category.
 
 <img src="screenshots/admin-courses.jpg" alt="Courses" width="760">
+
+## Dark theme
+
+The button in the top bar switches between light and dark. The choice is remembered in the browser, and the first
+visit follows the system setting.
+
+<img src="screenshots/dark-home.jpg" alt="Home in dark theme" width="760">
 
 ## Mobile
 

@@ -4,8 +4,6 @@ from .models import Profile
 
 
 class LastActivityMiddleware:
-    """Record the last activity of the logged-in user, at most once a minute."""
-
     session_key = 'last_activity'
     interval_seconds = 60
 

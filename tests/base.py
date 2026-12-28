@@ -26,8 +26,6 @@ def future_date(days=3):
 
 
 class BaseTestCase(TestCase):
-    """Shared data: two approved tutors, one pending tutor, two students."""
-
     @classmethod
     def setUpTestData(cls):
         cls.tutor = make_tutor('tutor')

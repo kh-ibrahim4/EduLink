@@ -1,4 +1,3 @@
-"""Fill the database with demo data: python manage.py seed_demo"""
 from datetime import time, timedelta
 
 from django.contrib.auth.models import User
@@ -79,7 +78,6 @@ class Command(BaseCommand):
     def seed_sessions(self, tutor, student):
         today = timezone.localdate()
 
-        # A finished, reviewed session. Past times cannot pass validation, so create directly.
         if not Booking.objects.filter(student=student, status=Booking.Status.DONE).exists():
             past, _ = AvailabilitySlot.objects.get_or_create(
                 tutor=tutor, date=today - timedelta(days=3), start_time=time(10), end_time=time(11)
@@ -87,7 +85,6 @@ class Command(BaseCommand):
             booking = Booking.objects.create(student=student, slot=past, status=Booking.Status.DONE, note='Models help')
             Review.objects.create(booking=booking, rating=5, comment='Very clear explanation.')
 
-        # Free times in the next days.
         for days in (2, 3, 4):
             AvailabilitySlot.objects.get_or_create(
                 tutor=tutor, date=today + timedelta(days=days), start_time=time(17), end_time=time(18)

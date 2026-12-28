@@ -6,7 +6,6 @@ register = template.Library()
 
 @register.filter
 def rating_stars(value):
-    """Turn a rating from 0 to 5 into star icons."""
     if value is None:
         return 'No ratings yet'
     filled = int(float(value) + 0.5)

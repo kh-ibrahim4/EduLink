@@ -1,8 +1,3 @@
-"""
-Django settings for the EduLink project.
-
-All secrets are read from environment variables (see .env.example).
-"""
 import os
 from pathlib import Path
 
@@ -70,7 +65,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-# MySQL everywhere, except on PythonAnywhere hosting where SQLite is used.
 if os.getenv('DB_ENGINE', 'mysql') == 'sqlite':
     DATABASES = {
         'default': {
@@ -115,7 +109,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = 'accounts:login'
 
-# Bootstrap calls the red alert "danger", Django calls it "error".
 MESSAGE_TAGS = {message_constants.ERROR: 'danger'}
 
 REST_FRAMEWORK = {
@@ -127,7 +120,6 @@ REST_FRAMEWORK = {
     'PAGE_SIZE': 10,
 }
 
-# Extra protection when the site is deployed.
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True

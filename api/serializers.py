@@ -8,7 +8,6 @@ from tutoring.models import AvailabilitySlot, Booking
 class LessonSerializer(serializers.ModelSerializer):
     class Meta:
         model = Lesson
-        # The lesson content is only for enrolled students, so it is not here.
         fields = ['id', 'title', 'order']
 
 
@@ -45,7 +44,6 @@ class BookingSerializer(serializers.ModelSerializer):
         read_only_fields = ['status', 'created_at']
 
     def create(self, validated_data):
-        # The same business rules as the website (BR-1, BR-6).
         try:
             return Booking.book(
                 student=self.context['request'].user,

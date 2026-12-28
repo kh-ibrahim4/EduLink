@@ -24,7 +24,6 @@ def home(request):
 
 
 def course_list(request):
-    """Search, category/level filtering and pagination."""
     courses = Course.objects.visible().select_related('category', 'tutor')
 
     query = request.GET.get('q', '').strip()
@@ -39,7 +38,6 @@ def course_list(request):
 
     page = Paginator(courses, 6).get_page(request.GET.get('page'))
 
-    # Keep the filters in the pagination links.
     params = request.GET.copy()
     params.pop('page', None)
 
@@ -88,7 +86,7 @@ def enroll(request, pk):
     if created:
         messages.success(request, f'You are now enrolled in "{course.title}".')
     else:
-        messages.error(request, 'You are already enrolled in this course.')  # BR-2
+        messages.error(request, 'You are already enrolled in this course.')
     return redirect('courses:course_detail', pk=pk)
 
 
@@ -116,7 +114,6 @@ def my_courses(request):
 
 
 def get_lesson_for_user(request, pk):
-    """A lesson is open to enrolled students and to the course owner only."""
     lesson = get_object_or_404(Lesson.objects.select_related('course__tutor'), pk=pk)
     enrollment = Enrollment.objects.filter(course=lesson.course, student=request.user).first()
     return lesson, enrollment
@@ -159,8 +156,6 @@ def toggle_lesson(request, pk):
         messages.success(request, 'Lesson completed. Well done!')
     return redirect('courses:lesson_detail', pk=pk)
 
-
-# ---------- Tutor pages (a tutor works only with their own courses, BR-10) ----------
 
 @tutor_required
 def tutor_courses(request):

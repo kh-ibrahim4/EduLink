@@ -5,12 +5,6 @@ from django.core.exceptions import PermissionDenied
 
 
 def role_required(role):
-    """
-    Allow the view only for users with the given role (BR-9).
-
-    Visitors are redirected to the login page, other roles get 403.
-    """
-
     def decorator(view_func):
         @wraps(view_func)
         @login_required

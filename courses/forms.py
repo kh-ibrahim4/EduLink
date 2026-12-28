@@ -24,7 +24,6 @@ class LessonForm(BootstrapFormMixin, forms.ModelForm):
 
     def clean_order(self):
         order = self.cleaned_data['order']
-        # "course" is not a form field, so check the unique order here.
         others = Lesson.objects.filter(course=self.instance.course, order=order).exclude(pk=self.instance.pk)
         if others.exists():
             raise forms.ValidationError('Another lesson in this course already has this order.')

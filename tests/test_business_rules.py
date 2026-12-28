@@ -1,4 +1,3 @@
-"""One test class for every business rule in the project document."""
 from datetime import time
 from unittest.mock import patch
 
@@ -80,7 +79,6 @@ class BR4SlotTimes(BaseTestCase):
 
 class BR5NoOverlap(BaseTestCase):
     def test_overlap_rejected(self):
-        # The existing slot is 10:00-11:00.
         for start, end in [(time(10, 30), time(11, 30)), (time(9), time(12)), (time(10), time(11))]:
             slot = AvailabilitySlot(tutor=self.tutor, date=self.slot.date, start_time=start, end_time=end)
             with self.assertRaises(ValidationError):
@@ -139,7 +137,7 @@ class BR7Transitions(BaseTestCase):
         with self.assertRaises(ValidationError):
             booking.change_status('confirmed', self.student)
         booking.change_status('confirmed', self.tutor)
-        with self.assertRaises(ValidationError):  # the session has not ended
+        with self.assertRaises(ValidationError):
             booking.change_status('done', self.tutor)
 
     def test_confirmed_cannot_be_cancelled_after_start(self):

@@ -125,11 +125,15 @@ def review_create(request, booking_pk):
 def dashboard(request):
     bookings = Booking.objects.filter(slot__tutor=request.user)
     counts = dict(bookings.order_by().values_list('status').annotate(total=Count('id')))
+    total = bookings.count()
     context = {
         'course_count': request.user.courses.count(),
-        'booking_count': bookings.count(),
+        'booking_count': total,
         'avg_rating': Review.objects.filter(booking__slot__tutor=request.user).aggregate(avg=Avg('rating'))['avg'],
-        'status_counts': [(label, counts.get(value, 0)) for value, label in Booking.Status.choices],
+        'status_counts': [
+            (label, counts.get(value, 0), round(counts.get(value, 0) * 100 / total) if total else 0)
+            for value, label in Booking.Status.choices
+        ],
     }
     return render(request, 'tutoring/dashboard.html', context)
 

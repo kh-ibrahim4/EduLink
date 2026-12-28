@@ -5,6 +5,17 @@ register = template.Library()
 
 
 @register.filter
+def tone(value):
+    return int(value) % 6
+
+
+@register.filter
+def initials(user):
+    letters = f'{user.first_name[:1]}{user.last_name[:1]}'
+    return (letters or user.username[:2]).upper()
+
+
+@register.filter
 def rating_stars(value):
     if value is None:
         return 'No ratings yet'

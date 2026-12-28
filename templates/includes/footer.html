@@ -1,0 +1,28 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="container py-4">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <p class="d-flex align-items-center gap-2 fw-bold mb-2">
+          <img src="{% static 'img/logo.svg' %}" alt="" width="28" height="28"> EduLink
+        </p>
+        <p class="text-muted small mb-0">Recorded courses and private tutoring sessions in one place.</p>
+      </div>
+      <div class="col-6 col-md-3 small">
+        <p class="fw-bold mb-2">Learn</p>
+        <p class="mb-1"><a href="{% url 'courses:course_list' %}">All courses</a></p>
+        <p class="mb-0"><a href="{% url 'tutoring:tutor_list' %}">Find a tutor</a></p>
+      </div>
+      <div class="col-6 col-md-3 small">
+        <p class="fw-bold mb-2">Account</p>
+        {% if user.is_authenticated %}
+          <p class="mb-0"><a href="{% url 'accounts:profile' %}">My profile</a></p>
+        {% else %}
+          <p class="mb-1"><a href="{% url 'accounts:login' %}">Log in</a></p>
+          <p class="mb-0"><a href="{% url 'accounts:register' %}">Create an account</a></p>
+        {% endif %}
+      </div>
+    </div>
+    <p class="text-muted small border-top pt-3 mt-4 mb-0">&copy; {% now "Y" %} EduLink &mdash; An Integrated Educational Platform</p>
+  </div>
+</footer>

@@ -1,46 +1,51 @@
-{% load static %}
-<nav class="navbar navbar-expand-lg navbar-dark navbar-edulink">
+{% load static edulink_extras %}
+<nav class="navbar navbar-expand-xl sticky-top navbar-edulink">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'courses:home' %}">
-      <img src="{% static 'img/logo.svg' %}" alt="" width="32" height="32"> EduLink
+      <img src="{% static 'img/logo.svg' %}" alt="" width="34" height="34"> EduLink
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="menu">
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link" href="{% url 'courses:course_list' %}"><i class="bi bi-book"></i> Courses</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'tutoring:tutor_list' %}"><i class="bi bi-people"></i> Tutors</a></li>
+      {% with view=request.resolver_match.view_name %}
+      <ul class="navbar-nav me-auto ms-xl-3 gap-xl-1">
+        <li class="nav-item"><a class="nav-link{% if view == 'courses:course_list' %} active{% endif %}" href="{% url 'courses:course_list' %}"><i class="bi bi-book me-1"></i>Courses</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'tutoring:tutor_list' %} active{% endif %}" href="{% url 'tutoring:tutor_list' %}"><i class="bi bi-people me-1"></i>Tutors</a></li>
         {% if user.profile.is_student %}
-          <li class="nav-item"><a class="nav-link" href="{% url 'courses:my_courses' %}">My learning</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'courses:favorites' %}">Favorites</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'tutoring:my_bookings' %}">My bookings</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'courses:my_courses' %} active{% endif %}" href="{% url 'courses:my_courses' %}"><i class="bi bi-mortarboard me-1"></i>My learning</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'courses:favorites' %} active{% endif %}" href="{% url 'courses:favorites' %}"><i class="bi bi-heart me-1"></i>Favorites</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'tutoring:my_bookings' %} active{% endif %}" href="{% url 'tutoring:my_bookings' %}"><i class="bi bi-calendar-check me-1"></i>My bookings</a></li>
         {% elif user.profile.is_tutor %}
-          <li class="nav-item"><a class="nav-link" href="{% url 'tutoring:dashboard' %}">Dashboard</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'courses:tutor_courses' %}">My courses</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'tutoring:slot_list' %}">My times</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'tutoring:tutor_bookings' %}">Bookings</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'tutoring:dashboard' %} active{% endif %}" href="{% url 'tutoring:dashboard' %}"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'courses:tutor_courses' %} active{% endif %}" href="{% url 'courses:tutor_courses' %}"><i class="bi bi-collection me-1"></i>My courses</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'tutoring:slot_list' %} active{% endif %}" href="{% url 'tutoring:slot_list' %}"><i class="bi bi-clock me-1"></i>My times</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'tutoring:tutor_bookings' %} active{% endif %}" href="{% url 'tutoring:tutor_bookings' %}"><i class="bi bi-calendar-check me-1"></i>Bookings</a></li>
         {% endif %}
         {% if user.is_staff %}
-          <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">Admin panel</a></li>
+        <li class="nav-item"><a class="nav-link{% if view == 'admin:index' %} active{% endif %}" href="{% url 'admin:index' %}"><i class="bi bi-shield-lock me-1"></i>Admin panel</a></li>
         {% endif %}
       </ul>
+      {% endwith %}
 
-      <ul class="navbar-nav align-items-lg-center">
+      <div class="d-flex align-items-center gap-2 py-2 py-xl-0">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+          <i class="bi bi-moon-stars"></i><i class="bi bi-sun"></i>
+        </button>
         {% if user.is_authenticated %}
-          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}"><i class="bi bi-person-circle"></i> {{ user.username }}</a></li>
-          <li class="nav-item">
-            <form method="post" action="{% url 'accounts:logout' %}">
-              {% csrf_token %}
-              <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
-            </form>
-          </li>
+          <a class="d-flex align-items-center gap-2 text-reset fw-semibold small px-1" href="{% url 'accounts:profile' %}">
+            <span class="avatar">{{ user|initials }}</span> {{ user.username }}
+          </a>
+          <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-secondary btn-sm">Log out</button>
+          </form>
         {% else %}
-          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Log in</a></li>
-          <li class="nav-item"><a class="btn btn-warning btn-sm" href="{% url 'accounts:register' %}">Sign up</a></li>
+          <a class="btn btn-link btn-sm text-reset text-decoration-none" href="{% url 'accounts:login' %}">Log in</a>
+          <a class="btn btn-primary btn-sm" href="{% url 'accounts:register' %}">Sign up</a>
         {% endif %}
-      </ul>
+      </div>
     </div>
   </div>
 </nav>

@@ -1,18 +1,82 @@
 {% extends 'base.html' %}
+{% load edulink_extras %}
 {% block title %}Home{% endblock %}
 {% block content %}
-<section class="hero p-4 p-md-5 mb-4">
-  <h1 class="display-5 fw-bold">Learn your way</h1>
-  <p class="lead">Study recorded courses at your own pace, or book a private session with a tutor.</p>
-  <a class="btn btn-warning me-2" href="{% url 'courses:course_list' %}">Browse courses</a>
-  <a class="btn btn-outline-light" href="{% url 'tutoring:tutor_list' %}">Find a tutor</a>
+<section class="hero mb-4">
+  <div class="row align-items-center">
+    <div class="col-lg-8">
+      <span class="chip bg-white bg-opacity-25 text-white mb-3"><i class="bi bi-stars"></i> Courses and private tutoring</span>
+      <h1 class="mb-3">Learn your way,<br><span class="accent">with a tutor beside you.</span></h1>
+      <p class="lead mb-4 opacity-75">Study recorded courses at your own pace, or book a private session with a tutor.</p>
+      <form class="hero-search mb-3" method="get" action="{% url 'courses:course_list' %}">
+        <input type="search" name="q" placeholder="What do you want to learn?" aria-label="Search courses">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Search</button>
+      </form>
+      <a class="btn btn-warning me-2" href="{% url 'courses:course_list' %}">Browse courses</a>
+      <a class="btn btn-outline-light" href="{% url 'tutoring:tutor_list' %}">Find a tutor</a>
+    </div>
+    <div class="col-lg-4 d-none d-lg-block text-center hero-art"><i class="bi bi-mortarboard-fill"></i></div>
+  </div>
 </section>
-<h2 class="h4 mb-3">Latest courses</h2>
-<div class="row row-cols-1 row-cols-md-3 g-3">
-  {% for course in courses %}
-    {% include 'includes/course_card.html' %}
-  {% empty %}
-    <p class="text-muted">No courses yet.</p>
-  {% endfor %}
-</div>
+
+<section class="row row-cols-1 row-cols-sm-3 g-3 mb-5">
+  <div class="col"><div class="card"><div class="card-body stat">
+    <span class="icon-box"><i class="bi bi-book"></i></span>
+    <div><div class="stat-value">{{ course_count }}</div><div class="text-muted small">Published courses</div></div>
+  </div></div></div>
+  <div class="col"><div class="card"><div class="card-body stat">
+    <span class="icon-box indigo"><i class="bi bi-play-circle"></i></span>
+    <div><div class="stat-value">{{ lesson_count }}</div><div class="text-muted small">Lessons</div></div>
+  </div></div></div>
+  <div class="col"><div class="card"><div class="card-body stat">
+    <span class="icon-box amber"><i class="bi bi-person-check"></i></span>
+    <div><div class="stat-value">{{ tutor_count }}</div><div class="text-muted small">Approved tutors</div></div>
+  </div></div></div>
+</section>
+
+{% if categories %}
+  <section class="mb-5">
+    <h2 class="h4 mb-3">Browse by category</h2>
+    <div class="d-flex flex-wrap gap-2">
+      {% for category in categories %}
+        <a class="chip chip-link" href="{% url 'courses:course_list' %}?category={{ category.pk }}">{{ category.name }} <span class="text-muted">{{ category.total }}</span></a>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+<section class="mb-5">
+  <div class="page-head">
+    <h2 class="h4 mb-0">Latest courses</h2>
+    <a class="fw-semibold" href="{% url 'courses:course_list' %}">View all <i class="bi bi-arrow-right"></i></a>
+  </div>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for course in courses %}
+      {% include 'includes/course_card.html' %}
+    {% empty %}
+      <div class="col-12">{% include 'includes/empty.html' with icon='book' text='No courses yet.' %}</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2 class="h4 mb-3">How it works</h2>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col"><div class="card h-100"><div class="card-body">
+      <span class="icon-box mb-3"><i class="bi bi-search"></i></span>
+      <h3 class="h5">1. Pick a course</h3>
+      <p class="text-muted mb-0">Search by topic, category or level and enroll.</p>
+    </div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body">
+      <span class="icon-box indigo mb-3"><i class="bi bi-graph-up-arrow"></i></span>
+      <h3 class="h5">2. Track your progress</h3>
+      <p class="text-muted mb-0">Complete lessons and watch the progress bar fill up.</p>
+    </div></div></div>
+    <div class="col"><div class="card h-100"><div class="card-body">
+      <span class="icon-box amber mb-3"><i class="bi bi-chat-dots"></i></span>
+      <h3 class="h5">3. Book a session</h3>
+      <p class="text-muted mb-0">Stuck on something? Meet the tutor one to one.</p>
+    </div></div></div>
+  </div>
+</section>
 {% endblock %}

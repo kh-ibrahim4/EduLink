@@ -2,17 +2,22 @@
 {% load edulink_extras %}
 {% block title %}Bookings{% endblock %}
 {% block content %}
-<h1 class="h3 mb-3">Session bookings</h1>
-<div class="table-responsive">
-  <table class="table bg-white align-middle">
+<div class="page-head"><h1>Session bookings</h1></div>
+<div class="panel">
+  <table class="table table-hover table-stack align-middle">
     <thead><tr><th>Student</th><th>Time</th><th class="d-none d-md-table-cell">Note</th><th>Status</th><th></th></tr></thead>
     <tbody>
       {% for booking in bookings %}
         <tr>
-          <td>{{ booking.student.get_full_name|default:booking.student.username }}</td>
-          <td>{{ booking.slot.date|date:"M d, Y" }} {{ booking.slot.start_time|time:"H:i" }}&ndash;{{ booking.slot.end_time|time:"H:i" }}</td>
-          <td class="d-none d-md-table-cell">{{ booking.note|truncatewords:10 }}</td>
-          <td>{% include 'includes/status_badge.html' %}</td>
+          <td data-label="Student">
+            <span class="d-inline-flex align-items-center gap-2 fw-semibold">
+              <span class="avatar">{{ booking.student|initials }}</span>
+              {{ booking.student.get_full_name|default:booking.student.username }}
+            </span>
+          </td>
+          <td data-label="Time">{{ booking.slot.date|date:"M d, Y" }} {{ booking.slot.start_time|time:"H:i" }}&ndash;{{ booking.slot.end_time|time:"H:i" }}</td>
+          <td class="d-none d-md-table-cell text-muted">{{ booking.note|truncatewords:10 }}</td>
+          <td data-label="Status">{% include 'includes/status_badge.html' %}</td>
           <td class="text-end">{% include 'includes/booking_actions.html' %}</td>
         </tr>
       {% empty %}

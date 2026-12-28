@@ -1,0 +1,22 @@
+:root,
+html[data-theme='light'],
+html[data-theme='dark'] {
+  --primary: #0d9aa6;
+  --secondary: #1f3a5f;
+  --accent: #f5a524;
+  --header-bg: #1f3a5f;
+  --header-color: #ffffff;
+  --header-branding-color: #ffffff;
+  --header-link-color: #ffffff;
+  --breadcrumbs-bg: #156a86;
+  --button-bg: #0d9aa6;
+  --button-hover-bg: #0a7d87;
+  --default-button-bg: #1f3a5f;
+}
+
+#site-name a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+}

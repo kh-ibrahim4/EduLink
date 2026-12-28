@@ -50,3 +50,9 @@ Free slot ids are the ones listed on the tutor's page on the website.
 | `400` | A business rule was broken (slot booked, in the past, tutor not approved) |
 | `403` | Not logged in, or not a student |
 | `404` | Course not found or not published |
+
+## Browsable API
+
+DRF renders each endpoint in the browser as well:
+
+![Course details in the browsable API](screenshots/api-courses.jpg)

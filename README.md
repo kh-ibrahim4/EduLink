@@ -1,23 +1,31 @@
+<div align="center">
+
+<img src="static/img/logo.svg" alt="EduLink logo" width="96">
+
 # EduLink
 
-**An integrated educational platform:** recorded courses and private tutoring sessions in one place.
+**Recorded courses and private tutoring sessions in one place.**
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)
 ![DRF](https://img.shields.io/badge/DRF-3.18-A30000)
 ![MySQL](https://img.shields.io/badge/MySQL-database-4479A1?logo=mysql&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
+![Ruff](https://img.shields.io/badge/code%20style-ruff-D7FF64?logo=ruff&logoColor=black)
 
-Final project for *Advanced Web Programming (Django)*, Faculty of Information Technology,
-The Islamic University. Supervised by Eng. Alaa Emad Al-Hout, 2026-2027.
+[Features](#features) · [Screenshots](#screenshots) · [Getting started](#getting-started) · [API](#rest-api) · [Documentation](#documentation)
 
-| Home | Course and progress |
-|---|---|
-| ![Home page](docs/screenshots/home.jpg) | ![Course page](docs/screenshots/course.jpg) |
+<img src="docs/screenshots/visitor-home.jpg" alt="EduLink home page" width="820">
 
-| Tutor bookings | Mobile dashboard |
-|---|---|
-| ![Bookings page](docs/screenshots/bookings.jpg) | <img src="docs/screenshots/mobile.jpg" alt="Mobile dashboard" width="180"> |
+</div>
+
+## About
+
+A student who studies a recorded course and gets stuck on a lesson can book a private session with the tutor of that
+course. EduLink covers both sides: courses with progress tracking, and a booking system with a clear lifecycle.
+
+Final project for *Advanced Web Programming (Django)*, Faculty of Information Technology, The Islamic University.
+Supervised by Eng. Alaa Emad Al-Hout, 2026-2027.
 
 ## Features
 
@@ -26,10 +34,39 @@ The Islamic University. Supervised by Eng. Alaa Emad Al-Hout, 2026-2027.
 | **Visitor** | Browse published courses and approved tutors |
 | **Student** | Search, filter and enroll in courses, track progress, save favorites, book and cancel sessions, review tutors |
 | **Tutor** | Manage own courses, lessons and time slots, accept or reject bookings, mark sessions done, see a dashboard |
-| **Admin** | Approve tutors (admin action), manage categories, courses, bookings and reviews |
+| **Admin** | Approve tutors (admin action), manage categories, courses, enrollments and reviews |
 
-Also included: a REST API with token authentication, a last-activity middleware, a custom
-`role_required` decorator, a custom `rating_stars` template filter and a responsive design.
+**Under the hood:** ten business rules enforced on the server, row locking against double booking, a REST API with
+token authentication, a `role_required` decorator, a last-activity middleware, session-based favorites, a custom
+`rating_stars` template filter and a responsive layout.
+
+## Screenshots
+
+| Course catalogue | Course progress |
+|---|---|
+| ![Course list](docs/screenshots/visitor-courses.jpg) | ![Course with progress](docs/screenshots/student-course.jpg) |
+| **Booking a session** | **Tutor bookings** |
+| ![Tutor page](docs/screenshots/student-tutor.jpg) | ![Tutor bookings](docs/screenshots/tutor-bookings.jpg) |
+| **Tutor dashboard** | **Admin: tutor approval** |
+| ![Dashboard](docs/screenshots/tutor-dashboard.jpg) | ![Admin profiles](docs/screenshots/admin-tutors.jpg) |
+
+<div align="center">
+<img src="docs/screenshots/mobile-home.jpg" alt="Home on a phone" width="220">
+<img src="docs/screenshots/mobile-bookings.jpg" alt="Bookings on a phone" width="220">
+<img src="docs/screenshots/mobile-dashboard.jpg" alt="Dashboard on a phone" width="220">
+</div>
+
+Every page is shown and explained in the [user guide](docs/USER_GUIDE.md).
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Backend | Python 3.11, Django 5.2 (function-based views) |
+| API | Django REST Framework, session and token authentication |
+| Database | MySQL (SQLite on PythonAnywhere) |
+| Frontend | Django templates, Bootstrap 5, Bootstrap Icons |
+| Quality | Ruff, djLint, coverage.py, pre-commit, GitHub Actions, Dependabot |
 
 ## Getting started
 
@@ -43,14 +80,24 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+On Linux or macOS activate with `source .venv/bin/activate`.
+
 Create the database:
 
 ```sql
 CREATE DATABASE edulink CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-Copy `.env.example` to `.env`, then set `SECRET_KEY` and your database password.
-With XAMPP's MariaDB 10.4 also set `DB_MARIADB_104=True`.
+Copy `.env.example` to `.env`, then set the values:
+
+| Variable | Meaning |
+|---|---|
+| `SECRET_KEY` | Django secret key (required) |
+| `DEBUG` | `True` for development only |
+| `ALLOWED_HOSTS` | Comma-separated host names |
+| `DB_ENGINE` | `mysql` or `sqlite` |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | MySQL connection |
+| `DB_MARIADB_104` | `True` when using XAMPP's MariaDB 10.4 |
 
 ```bash
 python manage.py migrate
@@ -75,71 +122,7 @@ Created by `python manage.py seed_demo`. Password for all of them: `EduLink@2026
 
 ![Entity relationship diagram](docs/ERD.png)
 
-```mermaid
-erDiagram
-    USER ||--o| PROFILE : has
-    USER ||--o{ COURSE : teaches
-    USER ||--o{ ENROLLMENT : makes
-    USER ||--o{ AVAILABILITY_SLOT : publishes
-    USER ||--o{ BOOKING : requests
-    CATEGORY ||--o{ COURSE : groups
-    COURSE ||--o{ LESSON : contains
-    COURSE ||--o{ ENROLLMENT : has
-    ENROLLMENT }o--o{ LESSON : completed_lessons
-    AVAILABILITY_SLOT ||--o{ BOOKING : receives
-    BOOKING ||--o| REVIEW : gets
-
-    PROFILE {
-        int user_id FK
-        string role "student | tutor"
-        bool is_approved
-        string specialization
-        decimal hourly_rate
-        datetime last_activity
-    }
-    CATEGORY {
-        string name UK
-    }
-    COURSE {
-        int tutor_id FK
-        int category_id FK
-        string title
-        text description
-        string level
-        decimal price
-        bool is_published
-    }
-    LESSON {
-        int course_id FK
-        string title
-        text content
-        int order
-    }
-    ENROLLMENT {
-        int student_id FK
-        int course_id FK
-        datetime enrolled_at
-    }
-    AVAILABILITY_SLOT {
-        int tutor_id FK
-        date date
-        time start_time
-        time end_time
-    }
-    BOOKING {
-        int student_id FK
-        int slot_id FK
-        string status "pending | confirmed | cancelled | done"
-        text note
-    }
-    REVIEW {
-        int booking_id FK
-        int rating "1 to 5"
-        text comment
-    }
-```
-
-A slot can have several bookings over time, but only one that is not cancelled.
+More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## REST API
 
@@ -151,39 +134,48 @@ A slot can have several bookings over time, but only one that is not cancelled.
 | POST | `/api/token/` | Get an authentication token | Any user |
 
 ```bash
-curl http://127.0.0.1:8000/api/courses/
 curl http://127.0.0.1:8000/api/courses/1/
-
 curl -X POST http://127.0.0.1:8000/api/token/ -d "username=student&password=EduLink@2026"
-
 curl -H "Authorization: Token <token>" http://127.0.0.1:8000/api/bookings/
-curl -X POST http://127.0.0.1:8000/api/bookings/ -H "Authorization: Token <token>" -d "slot=2&note=Help with models"
 ```
 
-Examples for every endpoint are in [docs/API.md](docs/API.md).
+Full reference: [docs/API.md](docs/API.md).
+
+## Quality
+
+```bash
+pip install -r requirements-dev.txt
+coverage run manage.py test
+coverage report
+ruff check .
+djlint templates --lint
+```
+
+64 automated tests, 95% coverage. GitHub Actions runs the linters and the tests against MySQL on every push.
 
 ## Project structure
 
 ```
-config/      settings and root URLs
-accounts/    profiles, registration, role decorator, middleware
-courses/     categories, courses, lessons, enrollments, favorites
-tutoring/    time slots, bookings, reviews
-api/         REST API
-templates/   HTML templates (all inherit from base.html)
-static/      CSS and logo
-tests/       automated tests
-docs/        business rules, API and deployment guides
+config/        settings and root URLs
+accounts/      profiles, registration, role decorator, middleware
+courses/       categories, courses, lessons, enrollments, favorites
+tutoring/      time slots, bookings, reviews
+api/           REST API
+templates/     HTML templates (all inherit from base.html)
+static/        CSS and logo
+tests/         automated tests
+docs/          guides, diagrams and screenshots
+.github/       CI workflow, Dependabot, issue and pull request templates
 ```
 
-## Tests
+## Documentation
 
-```bash
-python manage.py test
-```
-
-Every business rule has its own tests. See [docs/BUSINESS_RULES.md](docs/BUSINESS_RULES.md).
-
-## Deployment
-
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for PythonAnywhere.
+| Document | Content |
+|---|---|
+| [User guide](docs/USER_GUIDE.md) | Every page, by role, with screenshots |
+| [Architecture](docs/ARCHITECTURE.md) | Apps, request flow, data model, design decisions |
+| [Business rules](docs/BUSINESS_RULES.md) | BR-1 to BR-10 and the booking lifecycle |
+| [REST API](docs/API.md) | Endpoints, examples, status codes |
+| [Testing](docs/TESTING.md) | Test layout and quality tools |
+| [Deployment](docs/DEPLOYMENT.md) | PythonAnywhere steps |
+| [Contributing](CONTRIBUTING.md) | Branches, commits and checks |

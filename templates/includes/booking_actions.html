@@ -1,0 +1,9 @@
+{% for action in booking.actions %}
+  <form method="post" action="{% url 'tutoring:change_status' booking.pk %}" class="d-inline">
+    {% csrf_token %}
+    <input type="hidden" name="status" value="{{ action }}">
+    <button type="submit" class="btn btn-sm {% if action == 'cancelled' %}btn-outline-danger{% else %}btn-primary{% endif %}">
+      {% if action == 'confirmed' %}Accept{% elif action == 'done' %}Mark as done{% elif booking.status == 'pending' and user.profile.is_tutor %}Reject{% else %}Cancel{% endif %}
+    </button>
+  </form>
+{% endfor %}

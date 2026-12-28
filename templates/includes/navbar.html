@@ -1,0 +1,46 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark navbar-edulink">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'courses:home' %}">
+      <img src="{% static 'img/logo.svg' %}" alt="" width="32" height="32"> EduLink
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'courses:course_list' %}"><i class="bi bi-book"></i> Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'tutoring:tutor_list' %}"><i class="bi bi-people"></i> Tutors</a></li>
+        {% if user.profile.is_student %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'courses:my_courses' %}">My learning</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'courses:favorites' %}">Favorites</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'tutoring:my_bookings' %}">My bookings</a></li>
+        {% elif user.profile.is_tutor %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'tutoring:dashboard' %}">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'courses:tutor_courses' %}">My courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'tutoring:slot_list' %}">My times</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'tutoring:tutor_bookings' %}">Bookings</a></li>
+        {% endif %}
+        {% if user.is_staff %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}">Admin panel</a></li>
+        {% endif %}
+      </ul>
+
+      <ul class="navbar-nav align-items-lg-center">
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:profile' %}"><i class="bi bi-person-circle"></i> {{ user.username }}</a></li>
+          <li class="nav-item">
+            <form method="post" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
+            </form>
+          </li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Log in</a></li>
+          <li class="nav-item"><a class="btn btn-warning btn-sm" href="{% url 'accounts:register' %}">Sign up</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

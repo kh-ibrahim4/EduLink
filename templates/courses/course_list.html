@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Courses</h1>
+<form method="get" class="row g-2 mb-4">
+  <div class="col-12 col-md-5">
+    <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search courses..." aria-label="Search">
+  </div>
+  <div class="col-6 col-md-3">
+    <select name="category" class="form-select" aria-label="Category">
+      <option value="">All categories</option>
+      {% for category in categories %}
+        <option value="{{ category.pk }}" {% if category_id == category.pk|stringformat:"d" %}selected{% endif %}>{{ category.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-md-2">
+    <select name="level" class="form-select" aria-label="Level">
+      <option value="">All levels</option>
+      {% for value, label in levels %}
+        <option value="{{ value }}" {% if level == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-12 col-md-2 d-grid">
+    <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Search</button>
+  </div>
+</form>
+
+<p class="text-muted">{{ page.paginator.count }} course{{ page.paginator.count|pluralize }} found</p>
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 mb-4">
+  {% for course in page %}
+    {% include 'includes/course_card.html' %}
+  {% empty %}
+    <p class="text-muted">No courses match your search.</p>
+  {% endfor %}
+</div>
+{% include 'includes/pagination.html' %}
+{% endblock %}

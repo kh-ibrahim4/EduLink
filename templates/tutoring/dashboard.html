@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load edulink_extras %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">My dashboard</h1>
+{% if not user.profile.is_approved %}
+  <div class="alert alert-warning">Your account is waiting for admin approval. Students cannot see you yet.</div>
+{% endif %}
+<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+  <div class="col"><div class="card"><div class="card-body"><p class="text-muted mb-1">Courses</p><p class="display-6 mb-0">{{ course_count }}</p></div></div></div>
+  <div class="col"><div class="card"><div class="card-body"><p class="text-muted mb-1">Bookings</p><p class="display-6 mb-0">{{ booking_count }}</p></div></div></div>
+  <div class="col"><div class="card"><div class="card-body"><p class="text-muted mb-1">Average rating</p><p class="h4 mb-0">{{ avg_rating|rating_stars }}{% if avg_rating %} {{ avg_rating|floatformat:1 }}{% endif %}</p></div></div></div>
+</div>
+<ul class="list-group" style="max-width: 24rem">
+  {% for label, total in status_counts %}
+    <li class="list-group-item d-flex justify-content-between">{{ label }} <span class="badge text-bg-secondary">{{ total }}</span></li>
+  {% endfor %}
+</ul>
+{% endblock %}

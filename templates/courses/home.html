@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 mb-4">
+  <h1 class="display-5 fw-bold">Learn your way</h1>
+  <p class="lead">Study recorded courses at your own pace, or book a private session with a tutor.</p>
+  <a class="btn btn-warning me-2" href="{% url 'courses:course_list' %}">Browse courses</a>
+  <a class="btn btn-outline-light" href="{% url 'tutoring:tutor_list' %}">Find a tutor</a>
+</section>
+<h2 class="h4 mb-3">Latest courses</h2>
+<div class="row row-cols-1 row-cols-md-3 g-3">
+  {% for course in courses %}
+    {% include 'includes/course_card.html' %}
+  {% empty %}
+    <p class="text-muted">No courses yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

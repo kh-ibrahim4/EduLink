@@ -1,17 +1,17 @@
 :root,
 html[data-theme='light'],
 html[data-theme='dark'] {
-  --primary: #0d9aa6;
-  --secondary: #1f3a5f;
-  --accent: #f5a524;
-  --header-bg: #1f3a5f;
+  --primary: #0f766e;
+  --secondary: #0b2e33;
+  --accent: #e9b44c;
+  --header-bg: #0b2e33;
   --header-color: #ffffff;
   --header-branding-color: #ffffff;
   --header-link-color: #ffffff;
-  --breadcrumbs-bg: #156a86;
-  --button-bg: #0d9aa6;
-  --button-hover-bg: #0a7d87;
-  --default-button-bg: #1f3a5f;
+  --breadcrumbs-bg: #0f5c58;
+  --button-bg: #0f766e;
+  --button-hover-bg: #115e59;
+  --default-button-bg: #0b2e33;
 }
 
 #site-name a {

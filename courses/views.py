@@ -28,6 +28,7 @@ def home(request):
         'course_count': visible.count(),
         'lesson_count': Lesson.objects.filter(course__in=visible).count(),
         'tutor_count': approved_tutors().count(),
+        'tutors': approved_tutors().annotate(avg_rating=Avg('slots__bookings__review__rating')).order_by('id')[:3],
         'categories': Category.objects.annotate(total=Count('courses', filter=published)).filter(total__gt=0),
     }
     return render(request, 'courses/home.html', context)

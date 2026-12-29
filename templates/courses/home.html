@@ -1,54 +1,90 @@
 {% extends 'base.html' %}
 {% load edulink_extras %}
 {% block title %}Home{% endblock %}
-{% block content %}
-<section class="hero mb-4">
-  <div class="row align-items-center">
-    <div class="col-lg-8">
-      <span class="chip bg-white bg-opacity-25 text-white mb-3"><i class="bi bi-stars"></i> Courses and private tutoring</span>
-      <h1 class="mb-3">Learn your way,<br><span class="accent">with a tutor beside you.</span></h1>
-      <p class="lead mb-4 opacity-75">Study recorded courses at your own pace, or book a private session with a tutor.</p>
-      <form class="hero-search mb-3" method="get" action="{% url 'courses:course_list' %}">
-        <input type="search" name="q" placeholder="What do you want to learn?" aria-label="Search courses">
-        <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Search</button>
-      </form>
-      <a class="btn btn-warning me-2" href="{% url 'courses:course_list' %}">Browse courses</a>
-      <a class="btn btn-outline-light" href="{% url 'tutoring:tutor_list' %}">Find a tutor</a>
+{% block hero %}
+<section class="showcase">
+  <div class="aurora aurora-one" aria-hidden="true"></div>
+  <div class="aurora aurora-two" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <p class="eyebrow enter">Courses and private tutoring</p>
+        <h1 class="enter enter-2 mb-4">Learn your way,<br>with a <em>tutor<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 50 2, 120 2, 197 7"/></svg></em> beside you.</h1>
+        <p class="lead opacity-75 mb-4 enter enter-3" style="max-width: 34rem">Study recorded courses at your own pace, or book a private session with a tutor.</p>
+        <form class="hero-search mb-3 enter enter-3" method="get" action="{% url 'courses:course_list' %}">
+          <input type="search" name="q" placeholder="What do you want to learn?" aria-label="Search courses">
+          <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Search</button>
+        </form>
+        <div class="d-flex flex-wrap gap-2 mb-5 enter enter-4">
+          <a class="btn btn-warning btn-lg" href="{% url 'courses:course_list' %}">Browse courses <i class="bi bi-arrow-right"></i></a>
+          <a class="btn btn-outline-light btn-lg" href="{% url 'tutoring:tutor_list' %}">Find a tutor</a>
+        </div>
+        <div class="figures enter enter-4" data-reveal>
+          <div><strong data-count="{{ course_count }}">{{ course_count }}</strong><span class="small opacity-75">Published courses</span></div>
+          <div><strong data-count="{{ lesson_count }}">{{ lesson_count }}</strong><span class="small opacity-75">Lessons</span></div>
+          <div><strong data-count="{{ tutor_count }}">{{ tutor_count }}</strong><span class="small opacity-75">Approved tutors</span></div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 enter enter-3">
+        <div class="stage" data-parallax>
+          <div class="orbit" aria-hidden="true"></div>
+          {% with featured=courses|first tutor=tutors|first %}
+            {% if featured %}
+              <div class="glass glass-course" data-depth="26">
+                <span class="chip bg-white bg-opacity-10 mb-2"><i class="bi bi-play-circle"></i> {{ featured.category.name }}</span>
+                <p class="fw-bold mb-2">{{ featured.title }}</p>
+                <div class="progress mb-2"><div class="progress-bar" style="width: 68%"></div></div>
+                <p class="small opacity-75 mb-0">Track every lesson you finish</p>
+              </div>
+            {% endif %}
+            {% if tutor %}
+              <div class="glass glass-tutor" data-depth="44">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="avatar avatar-lg">{{ tutor|initials }}</span>
+                  <div>
+                    <p class="fw-bold mb-0">{{ tutor.get_full_name|default:tutor.username }}</p>
+                    <p class="small opacity-75 mb-0">{{ tutor.profile.specialization }}</p>
+                    <p class="small mb-0">{{ tutor.avg_rating|rating_stars }}</p>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endwith %}
+          <div class="glass glass-note d-flex align-items-center gap-3" data-depth="18">
+            <span class="icon-box amber"><i class="bi bi-calendar2-check"></i></span>
+            <div>
+              <p class="fw-bold mb-0">One-to-one sessions</p>
+              <p class="small opacity-75 mb-0">Pick a time that suits you</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="col-lg-4 d-none d-lg-block text-center hero-art"><i class="bi bi-mortarboard-fill"></i></div>
   </div>
 </section>
 
-<section class="row row-cols-1 row-cols-sm-3 g-3 mb-5">
-  <div class="col"><div class="card"><div class="card-body stat">
-    <span class="icon-box"><i class="bi bi-book"></i></span>
-    <div><div class="stat-value">{{ course_count }}</div><div class="text-muted small">Published courses</div></div>
-  </div></div></div>
-  <div class="col"><div class="card"><div class="card-body stat">
-    <span class="icon-box indigo"><i class="bi bi-play-circle"></i></span>
-    <div><div class="stat-value">{{ lesson_count }}</div><div class="text-muted small">Lessons</div></div>
-  </div></div></div>
-  <div class="col"><div class="card"><div class="card-body stat">
-    <span class="icon-box amber"><i class="bi bi-person-check"></i></span>
-    <div><div class="stat-value">{{ tutor_count }}</div><div class="text-muted small">Approved tutors</div></div>
-  </div></div></div>
-</section>
-
 {% if categories %}
-  <section class="mb-5">
-    <h2 class="h4 mb-3">Browse by category</h2>
-    <div class="d-flex flex-wrap gap-2">
-      {% for category in categories %}
-        <a class="chip chip-link" href="{% url 'courses:course_list' %}?category={{ category.pk }}">{{ category.name }} <span class="text-muted">{{ category.total }}</span></a>
+  <div class="ticker">
+    <div class="ticker-track">
+      {% for copy in "1234" %}
+        {% for category in categories %}
+          <a href="{% url 'courses:course_list' %}?category={{ category.pk }}" {% if not forloop.parentloop.first %}tabindex="-1" aria-hidden="true"{% endif %}>{{ category.name }}</a>
+        {% endfor %}
       {% endfor %}
     </div>
-  </section>
+  </div>
 {% endif %}
+{% endblock %}
 
-<section class="mb-5">
-  <div class="page-head">
-    <h2 class="h4 mb-0">Latest courses</h2>
-    <a class="fw-semibold" href="{% url 'courses:course_list' %}">View all <i class="bi bi-arrow-right"></i></a>
+{% block content %}
+<section class="py-4 py-lg-5">
+  <div class="page-head" data-reveal>
+    <div>
+      <p class="eyebrow mb-2">Fresh from our tutors</p>
+      <h2 class="section-title mb-0">Latest courses</h2>
+    </div>
+    <a class="btn btn-outline-secondary" href="{% url 'courses:course_list' %}">View all <i class="bi bi-arrow-right"></i></a>
   </div>
   <div class="row row-cols-1 row-cols-md-3 g-4">
     {% for course in courses %}
@@ -59,24 +95,66 @@
   </div>
 </section>
 
-<section>
-  <h2 class="h4 mb-3">How it works</h2>
-  <div class="row row-cols-1 row-cols-md-3 g-4">
-    <div class="col"><div class="card h-100"><div class="card-body">
-      <span class="icon-box mb-3"><i class="bi bi-search"></i></span>
-      <h3 class="h5">1. Pick a course</h3>
-      <p class="text-muted mb-0">Search by topic, category or level and enroll.</p>
-    </div></div></div>
-    <div class="col"><div class="card h-100"><div class="card-body">
-      <span class="icon-box indigo mb-3"><i class="bi bi-graph-up-arrow"></i></span>
-      <h3 class="h5">2. Track your progress</h3>
-      <p class="text-muted mb-0">Complete lessons and watch the progress bar fill up.</p>
-    </div></div></div>
-    <div class="col"><div class="card h-100"><div class="card-body">
-      <span class="icon-box amber mb-3"><i class="bi bi-chat-dots"></i></span>
-      <h3 class="h5">3. Book a session</h3>
-      <p class="text-muted mb-0">Stuck on something? Meet the tutor one to one.</p>
-    </div></div></div>
+<section class="py-4 py-lg-5">
+  <div class="mb-4" data-reveal>
+    <p class="eyebrow mb-2">How it works</p>
+    <h2 class="section-title mb-0">From first lesson to real understanding</h2>
   </div>
+  <div class="bento">
+    <div class="card wide feature-dark" data-reveal>
+      <span class="icon-box"><i class="bi bi-search"></i></span>
+      <h3 class="h4">Pick a course</h3>
+      <p class="opacity-75 mb-0">Search by topic, category or level, then enroll and start learning at your own pace.</p>
+    </div>
+    <div class="card narrow" data-reveal>
+      <span class="icon-box"><i class="bi bi-graph-up-arrow"></i></span>
+      <h3 class="h4">Track progress</h3>
+      <p class="text-muted mb-0">Complete lessons and watch the bar fill up.</p>
+    </div>
+    <div class="card narrow" data-reveal>
+      <span class="icon-box amber"><i class="bi bi-chat-dots"></i></span>
+      <h3 class="h4">Book a session</h3>
+      <p class="text-muted mb-0">Stuck on something? Meet the tutor one to one.</p>
+    </div>
+    <div class="card wide" data-reveal>
+      <span class="icon-box amber"><i class="bi bi-star"></i></span>
+      <h3 class="h4">Share your review</h3>
+      <p class="text-muted mb-0">After a session is done, rate it to help other students choose their tutor.</p>
+    </div>
+  </div>
+</section>
+
+{% if tutors %}
+  <section class="py-4 py-lg-5">
+    <div class="mb-4" data-reveal>
+      <p class="eyebrow mb-2">People who teach</p>
+      <h2 class="section-title mb-0">Meet your tutors</h2>
+    </div>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for tutor in tutors %}
+        <div class="col">
+          <a class="card lift text-reset text-center h-100" href="{% url 'tutoring:tutor_detail' tutor.pk %}">
+            <div class="card-body p-4">
+              <span class="avatar avatar-xl mb-3">{{ tutor|initials }}</span>
+              <h3 class="h5">{{ tutor.get_full_name|default:tutor.username }}</h3>
+              <p><span class="chip">{{ tutor.profile.specialization }}</span></p>
+              <p class="mb-0">{{ tutor.avg_rating|rating_stars }}</p>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+<section class="cta-band mt-4" data-reveal>
+  <div class="aurora aurora-two" aria-hidden="true"></div>
+  <h2 class="section-title">Ready to start learning?</h2>
+  <p class="lead opacity-75 mb-4">Join as a student, or teach what you know as a tutor.</p>
+  {% if user.is_authenticated %}
+    <a class="btn btn-warning btn-lg" href="{% url 'courses:course_list' %}">Explore courses</a>
+  {% else %}
+    <a class="btn btn-warning btn-lg" href="{% url 'accounts:register' %}">Create a free account</a>
+  {% endif %}
 </section>
 {% endblock %}

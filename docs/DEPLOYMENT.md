@@ -5,7 +5,7 @@ PythonAnywhere hosting uses SQLite, as the project document allows.
 1. Open a **Bash console**:
 
    ```bash
-   git clone <repository-url> edulink
+   git clone https://github.com/kh-ibrahim4/EduLink.git edulink
    cd edulink
    mkvirtualenv edulink --python=python3.11
    pip install -r requirements.txt

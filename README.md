@@ -17,7 +17,7 @@
 
 [Features](#features) · [Screenshots](#screenshots) · [Getting started](#getting-started) · [API](#rest-api) · [Documentation](#documentation)
 
-<img src="docs/screenshots/visitor-home.jpg" alt="EduLink home page" width="820">
+<img src="docs/screenshots/demo.gif" alt="Animated tour of the EduLink home page" width="860">
 
 </div>
 
@@ -44,25 +44,88 @@ token authentication, a `role_required` decorator, a last-activity middleware, s
 
 ## Screenshots
 
-| Course catalogue | Course progress |
+| Home | Course catalogue |
 |---|---|
-| ![Course list](docs/screenshots/visitor-courses.jpg) | ![Course with progress](docs/screenshots/student-course.jpg) |
-| **Booking a session** | **Tutor bookings** |
-| ![Tutor page](docs/screenshots/student-tutor.jpg) | ![Tutor bookings](docs/screenshots/tutor-bookings.jpg) |
+| ![Home](docs/screenshots/visitor-home.jpg) | ![Course list](docs/screenshots/visitor-courses.jpg) |
+| **Course progress** | **Booking a session** |
+| ![Course with progress](docs/screenshots/student-course.jpg) | ![Tutor page](docs/screenshots/student-tutor.jpg) |
 | **Tutor dashboard** | **Admin: tutor approval** |
 | ![Dashboard](docs/screenshots/tutor-dashboard.jpg) | ![Admin profiles](docs/screenshots/admin-tutors.jpg) |
 
-<div align="center">
-<img src="docs/screenshots/mobile-home.jpg" alt="Home on a phone" width="220">
-<img src="docs/screenshots/mobile-bookings.jpg" alt="Bookings on a phone" width="220">
-<img src="docs/screenshots/mobile-dashboard.jpg" alt="Dashboard on a phone" width="220">
-</div>
-
-Every page is shown and explained in the [user guide](docs/USER_GUIDE.md).
+### Light and dark
 
 | Light | Dark |
 |---|---|
 | ![Dashboard in light theme](docs/screenshots/tutor-dashboard.jpg) | ![Dashboard in dark theme](docs/screenshots/dark-dashboard.jpg) |
+
+### On a phone
+
+<div align="center">
+<img src="docs/screenshots/mobile-home.jpg" alt="Home on a phone" width="240">
+<img src="docs/screenshots/mobile-bookings.jpg" alt="Bookings on a phone" width="240">
+<img src="docs/screenshots/mobile-dashboard.jpg" alt="Dashboard on a phone" width="240">
+</div>
+
+### All pages by role
+
+<details>
+<summary><b>Visitor</b></summary>
+<br>
+
+| | |
+|---|---|
+| **Search and filters** | **Course page** |
+| ![Search and filters](docs/screenshots/visitor-search.jpg) | ![Course page](docs/screenshots/visitor-course.jpg) |
+
+| **Tutors** | **REST API** |
+| ![Tutors](docs/screenshots/visitor-tutors.jpg) | ![REST API](docs/screenshots/api-courses.jpg) |
+| **Log in** | **Sign up** |
+| ![Log in](docs/screenshots/visitor-login.jpg) | ![Sign up](docs/screenshots/visitor-register.jpg) |
+
+</details>
+
+<details>
+<summary><b>Student</b></summary>
+<br>
+
+| | |
+|---|---|
+| **My learning** | **Lesson** |
+| ![My learning](docs/screenshots/student-my-courses.jpg) | ![Lesson](docs/screenshots/student-lesson.jpg) |
+
+| **Favorites** | **My bookings** |
+| ![Favorites](docs/screenshots/student-favorites.jpg) | ![My bookings](docs/screenshots/student-bookings.jpg) |
+| **Review** | **Profile** |
+| ![Review](docs/screenshots/student-review.jpg) | ![Profile](docs/screenshots/student-profile.jpg) |
+
+</details>
+
+<details>
+<summary><b>Tutor</b></summary>
+<br>
+
+| | |
+|---|---|
+| **My courses** | **Course form** |
+| ![My courses](docs/screenshots/tutor-courses.jpg) | ![Course form](docs/screenshots/tutor-course-form.jpg) |
+
+| **Available times** | **Session bookings** |
+| ![Available times](docs/screenshots/tutor-slots.jpg) | ![Session bookings](docs/screenshots/tutor-bookings.jpg) |
+
+</details>
+
+<details>
+<summary><b>Admin</b></summary>
+<br>
+
+| | |
+|---|---|
+| **Admin panel** | **Courses** |
+| ![Admin panel](docs/screenshots/admin-home.jpg) | ![Courses](docs/screenshots/admin-courses.jpg) |
+
+</details>
+
+Every page is explained in the [user guide](docs/USER_GUIDE.md).
 
 ## Tech stack
 
@@ -157,7 +220,7 @@ ruff check .
 djlint templates --lint
 ```
 
-64 automated tests, 95% coverage. GitHub Actions runs the linters and the tests against MySQL on every push.
+64 automated tests, 96% coverage. GitHub Actions runs the linters and the tests against MySQL on every push.
 
 ## Project structure
 

@@ -38,7 +38,7 @@ Supervised by Eng. Alaa Emad Al-Hout, 2026-2027.
 
 **Under the hood:** ten business rules enforced on the server, row locking against double booking, a REST API with
 token authentication, a `role_required` decorator, a last-activity middleware, session-based favorites, a custom
-`rating_stars` template filter and a responsive layout with light and dark themes.
+`rating_stars` template filter and a responsive layout with light and dark themes and light motion effects that respect the reduced-motion setting.
 
 ## Screenshots
 

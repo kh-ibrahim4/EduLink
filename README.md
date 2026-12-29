@@ -4,6 +4,8 @@
 
 # EduLink
 
+[![CI](https://github.com/kh-ibrahim4/EduLink/actions/workflows/ci.yml/badge.svg)](https://github.com/kh-ibrahim4/EduLink/actions/workflows/ci.yml)
+
 **Recorded courses and private tutoring sessions in one place.**
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
@@ -77,7 +79,7 @@ Every page is shown and explained in the [user guide](docs/USER_GUIDE.md).
 Requirements: Python 3.11+ and MySQL 8 (or the MariaDB that ships with XAMPP).
 
 ```bash
-git clone <repository-url> edulink
+git clone https://github.com/kh-ibrahim4/EduLink.git edulink
 cd edulink
 python -m venv .venv
 .venv\Scripts\activate
